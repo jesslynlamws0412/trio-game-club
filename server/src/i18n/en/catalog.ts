@@ -30,6 +30,15 @@ export const CATALOG: Record<string, string> = {
   '暗标拍卖': 'Sealed Auction',
   '秘密出价，抢下最值钱的拍品': 'Bid in secret and win the most valuable lots',
   '接力画画': 'Drawing Relay',
+  '打地鼠': 'Whack-a-Mole',
+  '贪吃蛇': 'Snake',
+  '记住一串数字，再输入出来': 'Memorise a string of digits, then type it back',
+  '记住亮起的方格，再点出来': 'Memorise the lit squares, then tap them',
+  '记住颜色亮起的顺序': 'Memorise the order the colours light up',
+  '从左上角走到右下角的出口': 'Find your way from the top-left to the exit',
+  '30 秒内打中冒头的地鼠': 'Whack the moles that pop up in 30 seconds',
+  '吃到食物长长，别撞墙和自己': "Eat food to grow — don't hit the walls or yourself",
+  '看字的颜色，不要看字的意思': 'Pick the colour of the word, not what it says',
   '滑动数字，排成 1 到 15': 'Slide the tiles into order, 1 to 15',
   '2048': '2048',
   '滑动合并，凑出更大的数字': 'Slide and merge to make bigger numbers',
@@ -229,6 +238,27 @@ export const CATALOG: Record<string, string> = {
   '选中一个格子，点下面的数字填入；填错的数字如果和同行、同列、同宫重复会标红。': 'Select a cell and tap a number below to fill it in. A number that repeats in its row, column or box turns red.',
   '全部填满且没有冲突就赢，+3 分。答案不会发给你。': 'Fill the whole grid with no conflicts to win (+3). The answer is never sent to you.',
 
+  '屏幕上会短暂出现一串数字，记住它，数字消失后输入刚才的数字。': 'A string of digits flashes on screen. Remember it and type it in after it disappears.',
+  '每过一关数字多一位（从 3 位开始）。答错扣一条命（共 3 条），换一串新的数字再来。': 'Each level adds one digit (starting at 3). A wrong answer costs one of your 3 lives, and you get a fresh string.',
+  '命用完或通过 12 关结束。过 4 关 +1 分，6 关 +2 分，8 关 +3 分。': 'It ends when you run out of lives or clear 12 levels. 4 levels +1, 6 levels +2, 8 levels +3.',
+  '方格里有几格会短暂亮起，记住它们的位置，方格熄灭后把它们都点出来（顺序不限）。': 'Some squares light up briefly. Remember where they were and, once they go dark, tap them all (in any order).',
+  '每过一关亮的格子更多，棋盘也会变大（3×3、4×4、5×5）。点错扣一条命（共 3 条），换一组新图案再来。': 'Each level lights more squares and the board grows (3×3, 4×4, 5×5). A wrong tap costs one of your 3 lives, and you get a new pattern.',
+  '命用完或通过 12 关结束。过 3 关 +1 分，5 关 +2 分，7 关 +3 分。': 'It ends when you run out of lives or clear 12 levels. 3 levels +1, 5 levels +2, 7 levels +3.',
+  '四种颜色会按顺序亮起，看清之后，按同样的顺序点出来。': 'Four colours light up in order. Watch closely, then tap them in the same order.',
+  '每过一关，亮起的顺序多一个。点错就结束。': 'Each level adds one more step to the sequence. One wrong tap ends the game.',
+  '过 4 关 +1 分，7 关 +2 分，10 关 +3 分。': '4 levels +1, 7 levels +2, 10 levels +3.',
+  '每局的迷宫都是随机生成的，保证有路。用方向键（手机上用方向按钮）走到右下角的出口。': 'Every maze is randomly generated and always solvable. Use the arrow keys (or the on-screen buttons on a phone) to reach the exit in the bottom-right corner.',
+  '从第一步开始计时，用时越短得分越高：60 秒内 +3，120 秒内 +2，更久 +1。': 'The clock starts on your first step; the faster the better: within 60 s +3, within 120 s +2, slower +1.',
+  '30 秒内，9 个洞里会随机冒出地鼠，越到后面停留得越短。点中地鼠 +1 分，金色地鼠 +3 分。': 'For 30 seconds, moles pop out of 9 holes at random and stay for less time as the game goes on. A normal mole is +1 point, a golden mole +3.',
+  '没有地鼠的时候点洞算打空，不扣分。': 'Tapping an empty hole counts as a miss and costs nothing.',
+  '得分 8 以上 +1，15 以上 +2，25 以上 +3。': 'Score 8+ gives +1, 15+ gives +2, 25+ gives +3.',
+  '16×16 的格子，蛇会自己往前走，你用方向键（手机上用滑动或方向按钮）改变方向。': 'On a 16×16 grid the snake moves by itself; change direction with the arrow keys (swipe or the on-screen buttons on a phone).',
+  '吃到食物长一格，速度也会加快一点。撞墙或咬到自己就结束。': 'Eating food makes the snake one cell longer and a little faster. Hitting a wall or yourself ends the game.',
+  '吃到 3 个 +1 分，8 个 +2 分，15 个 +3 分。': 'Eat 3 for +1, 8 for +2, 15 for +3.',
+  '屏幕上出现一个表示颜色的字，但字的颜色常常和字义不一样（比如用蓝色写的“红”）。': 'A word naming a colour appears, but its ink is often a different colour (for example "red" written in blue).',
+  '选出字的颜色，而不是字的意思。共 20 题，每题只给当前这一题。': 'Pick the colour of the ink, not the meaning of the word. There are 20 questions, shown one at a time.',
+  '答对 9 题以上 +1 分，13 题 +2 分，17 题 +3 分。': '9+ correct gives +1, 13+ gives +2, 17+ gives +3.',
+
   '1~4 人，15×15 棋盘，100 张字母牌（含 2 张空白牌，可当任何字母），每人 7 张。要会拼英文单词！':
     '1–4 players, a 15×15 board and 100 letter tiles (including 2 blanks that can stand for any letter), 7 tiles each. You need to know English words!',
   '轮到你：把字母牌放在同一行或同一列，拼成英文单词（第一手要经过中心 ★，之后要和棋盘上已有的牌相连）；所有新形成的单词（包括旁边连在一起的）都要在词典里，否则不能提交。':
@@ -324,6 +354,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'digits', 'pattern', 'simon', 'maze', 'stroop', 'whack', 'snake', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

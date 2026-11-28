@@ -21,6 +21,11 @@ import Slide from '../games/Slide';
 import G2048 from '../games/G2048';
 import Mines from '../games/Mines';
 import Sudoku from '../games/Sudoku';
+import MemChallenge from '../games/MemChallenge';
+import Maze from '../games/Maze';
+import Whack from '../games/Whack';
+import Snake from '../games/Snake';
+import Stroop from '../games/Stroop';
 import Memory from '../games/Memory';
 import Rps from '../games/Rps';
 import Idiom from '../games/Idiom';
@@ -63,6 +68,11 @@ const GAME_COMPONENTS: Record<string, (p: GameProps) => JSX.Element> = {
   g2048: G2048,
   mines: Mines,
   sudoku: Sudoku,
+  mem: MemChallenge,
+  maze: Maze,
+  whack: Whack,
+  snake: Snake,
+  stroop: Stroop,
   memory: Memory,
   truefalse: Pick,
   rps: Rps,

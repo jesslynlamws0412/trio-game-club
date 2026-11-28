@@ -65,8 +65,8 @@ const idsEn = new Set([...EN_GAMES, ...BANK_EN]);
       assert.equal(CJK.test(g.rules.join('')), false, `${g.id} 规则没翻译完：${g.rules.find((x) => CJK.test(x))}`);
     } else assert.equal(g.en, false);
   }
-  // 多人房间里没有大富翁、谁是卧底、狼人杀、侦探推理（只支持三人），也没有井字棋、五子棋、黑白棋（只支持单人 / 双人）和华容道、2048、扫雷、数独（只支持单人）
-  assert.equal(cat.filter((g) => g.en).length, EN_GAMES.length - 11 + BANK_EN.length, '多人房间里支持英文的游戏数量');
+  // 多人房间里没有大富翁、谁是卧底、狼人杀、侦探推理（只支持三人），也没有井字棋、五子棋、黑白棋（只支持单人 / 双人）和华容道、2048、扫雷、数独、数字记忆、图案记忆、记忆顺序、迷宫、打地鼠、贪吃蛇、颜色反应（只支持单人）
+  assert.equal(cat.filter((g) => g.en).length, EN_GAMES.length - 18 + BANK_EN.length, '多人房间里支持英文的游戏数量');
   for (const id of BANK_EN) assert.equal(cat.find((g) => g.id === id)?.en, true, id + ' 应该有英文版');
   for (const id of BANK_ZH_ONLY) assert.equal(cat.find((g) => g.id === id)?.en, false, id + ' 应该仍是仅中文');
   ok(`英文玩家的游戏列表：${cat.length} 款游戏名称全部翻译；${cat.filter((g) => g.en).length} 款有完整英文版并翻译了规则`);

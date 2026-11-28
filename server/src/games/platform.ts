@@ -64,7 +64,7 @@ const MAX: Record<ModeId, number> = { solo: 1, duo: 2, trio: 3, party: 8 };
 /** 已经实现（三人模式可玩）的游戏：id 必须与 catalog.ts 一致 */
 const LIVE = new Set([
   'undercover', 'draw', 'quiz', 'werewolf', 'monopoly', 'cards', 'turtlesoup', 'detective',
-  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'memory',
+  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'digits', 'pattern', 'simon', 'maze', 'stroop', 'whack', 'snake', 'memory',
   'truefalse', 'rps', 'idiom', 'truth', 'reaction', 'tictactoe', 'gomoku', 'taboo', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'scrabble',
   ...QUIZ_GAMES.map((q) => q.id),
 ]);
@@ -161,14 +161,16 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('cards', '抽卡游戏', '🎴', 'party', 'TP'),
   // F 反应与策略
   g('reaction', '反应速度挑战', '⚡', 'reaction', 'SDTP'),
-  g('p-rea-digit', '数字记忆', '🔢', 'reaction', 'SDTP'),
-  g('p-rea-pattern', '图案记忆', '🔷', 'reaction', 'SDTP'),
+  g('digits', '数字记忆', '🔢', 'reaction', 'S'),
+  g('pattern', '图案记忆', '🔷', 'reaction', 'S'),
   g('p-rea-calc', '限时计算', '➕', 'reaction', 'SDTP'),
   g('rps', '剪刀石头布', '✌️', 'reaction', 'SDTP'),
-  g('p-rea-color', '颜色反应挑战', '🎨', 'reaction', 'SDTP'),
-  g('p-rea-order', '记忆顺序', '🔀', 'reaction', 'SDTP'),
+  g('stroop', '颜色反应挑战', '🎨', 'reaction', 'S'),
+  g('simon', '记忆顺序', '🔀', 'reaction', 'S'),
   g('p-rea-diff', '快速找不同', '👀', 'reaction', 'SDTP'),
-  g('p-rea-maze', '迷宫挑战', '🌀', 'reaction', 'SD'),
+  g('maze', '迷宫挑战', '🌀', 'reaction', 'S'),
+  g('whack', '打地鼠', '🐹', 'reaction', 'S'),
+  g('snake', '贪吃蛇', '🐛', 'reaction', 'S'),
   g('p-rea-survive', '限时生存挑战', '🔥', 'reaction', 'SDTP'),
 ];
 
