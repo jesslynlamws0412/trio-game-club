@@ -30,6 +30,7 @@ export function useGameSounds(room: RoomView) {
       if (g.game === 'memory') count = g.cards.filter((c: unknown) => c !== null).length;
       if (g.game === 'tictactoe' || g.game === 'gomoku') count = g.cells.filter((c: number) => c >= 0).length;
       if (g.game === 'number') count = g.guesses.length;
+      if (g.game === 'bomb') count = g.log.length;
       if (g.game === 'idiom') count = g.chain.length;
       if (g.game === 'taboo') count = g.fouls;
       if (g.game === 'dice') dice = (g.myDice ?? []).join('');
@@ -79,6 +80,7 @@ export function useGameSounds(room: RoomView) {
         case 'tictactoe':
         case 'gomoku':
         case 'number':
+        case 'bomb':
           sfx.pop();
           break;
         case 'idiom':

@@ -249,6 +249,7 @@ export const GAMES: Record<string, string> = {
   '还没有人叫数，不能开': "Nobody has bid yet, so you can't open",
   '请输入 4 位数字': 'Please enter 4 digits',
   '4 个数字不能重复': 'The 4 digits must all be different',
+  '请输入 {a} 到 {b} 之间的整数': 'Please enter a whole number from {a} to {b}',
   '现在不能出拳': "You can't choose a move now",
   '回合已经切换': 'The round has already changed',
   '出拳无效': 'Invalid move',

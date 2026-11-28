@@ -72,6 +72,7 @@ try {
   run('蛇梯棋、飞行棋、百万富翁、谁是说谎者', 'games7.test.mjs', [], { tsx: true });
   run('UNO、叠叠高、保龄球、投篮机、羊了个羊', 'games8.test.mjs', [], { tsx: true });
   run('拼字游戏联机', 'games9.test.mjs');
+  run('数字炸弹', 'games10.test.mjs');
   run('题库系统', 'bank.test.mjs', [], { tsx: true });
   run('稳定性：乱发数据/断线重连/并发', 'robust.test.mjs');
   run('全平台矩阵：每款游戏 × 每种模式', 'matrix.test.mjs');

@@ -25,6 +25,8 @@ export const CATALOG: Record<string, string> = {
   '看自己的骰子，猜全场的点数': 'Look at your dice and bid on the whole table',
   '猜数字': 'Bulls & Cows',
   '1A2B，轮流猜出密码': 'Take turns cracking the secret code (1A2B)',
+  '数字炸弹': 'Number Bomb',
+  '轮流报数，别踩中炸弹': "Take turns naming numbers — don't hit the bomb",
   '记忆翻牌': 'Memory Match',
   '轮流翻牌，配对得分': 'Flip cards in turns and match pairs',
   '真假判断': 'True or False',
@@ -236,6 +238,11 @@ export const CATALOG: Record<string, string> = {
   '最先猜中的人 +3 分。每人最多猜 8 次，全部用完仍无人猜中则平局，公布答案。':
     'The first to crack it gets +3. Each player has at most 8 guesses; if nobody cracks it the game is a draw and the answer is revealed.',
 
+  '服务器在 1 到 99 之间藏了一颗炸弹，所有人都看不到它在哪。': 'The server hides a bomb somewhere between 1 and 99. Nobody can see where.',
+  '玩家轮流报一个范围内的整数。报小了，范围的下限升到这个数；报大了，上限降到这个数。': 'Players take turns naming a whole number in the current range. Too low raises the lower limit to that number; too high lowers the upper limit.',
+  '报中炸弹的人出局，得 0 分，其余人各 +2 分。': 'Whoever names the bomb is out with 0 points; everyone else gets +2.',
+  '范围只剩一个数时，轮到的人只能踩中它。轮到的人长时间不报，系统会替他报范围里最小的数。': 'When only one number is left, the player whose turn it is must hit it. If a player takes too long, the system names the smallest number in range for them.',
+
   '共 7 轮，每轮所有人同时秘密出拳（石头、剪刀、布），15 秒内未出算弃权。':
     '7 rounds. In each round everyone secretly picks rock, paper or scissors at the same time; not choosing within 15 seconds counts as a forfeit.',
   '每赢一位对手得 1 分。多人时可以同时赢多人，也可能全部平局。':
@@ -278,6 +285,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

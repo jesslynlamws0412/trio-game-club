@@ -41,6 +41,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
   tacit: ['duo', 'trio', 'party'],
   dice: ['duo', 'trio', 'party'],
   number: ['solo', 'duo', 'trio', 'party'],
+  bomb: ['duo', 'trio', 'party'],
   memory: ['solo', 'duo', 'trio', 'party'],
   truefalse: ['solo', 'duo', 'trio', 'party'],
   rps: ['solo', 'duo', 'trio', 'party'],
@@ -65,7 +66,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
 const QUIZ_IDS = new Set(QUIZ_GAMES.map((g) => g.id));
 
 /** 支持本地轮流的游戏。客户端的交接逻辑（client/src/pages/LocalRoom.tsx）要对每款游戏说明现在轮到谁操作。 */
-export const LOCAL_GAMES = new Set(['number', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
+export const LOCAL_GAMES = new Set(['number', 'bomb', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
 
 /** 题库类游戏（除了最早的答题竞赛）按 bank/games.ts 的配置统一生成 */
 const QUIZ_ENTRIES: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = QUIZ_GAMES.filter((g) => g.id !== 'quiz').map((g) => ({
@@ -235,6 +236,19 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
       '玩家轮流猜一个 4 位数（数字不可重复）。提示 A = 数字和位置都对，B = 数字对但位置不对。',
       '所有猜测和提示公开，可以参考别人的线索。',
       '最先猜中的人 +3 分。每人最多猜 8 次，全部用完仍无人猜中则平局，公布答案。',
+    ],
+  },
+  {
+    id: 'bomb',
+    name: '数字炸弹',
+    icon: '💣',
+    tagline: '轮流报数，别踩中炸弹',
+    ready: true,
+    rules: [
+      '服务器在 1 到 99 之间藏了一颗炸弹，所有人都看不到它在哪。',
+      '玩家轮流报一个范围内的整数。报小了，范围的下限升到这个数；报大了，上限降到这个数。',
+      '报中炸弹的人出局，得 0 分，其余人各 +2 分。',
+      '范围只剩一个数时，轮到的人只能踩中它。轮到的人长时间不报，系统会替他报范围里最小的数。',
     ],
   },
   {

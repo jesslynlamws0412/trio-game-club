@@ -13,6 +13,7 @@ function nextActor(game: string | null, view: any, ids: string[]): string | null
   if (!game || !view) return null;
   switch (game) {
     case 'number':
+    case 'bomb':
     case 'memory':
     case 'dice':
     case 'idiom':

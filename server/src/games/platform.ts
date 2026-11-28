@@ -64,7 +64,7 @@ const MAX: Record<ModeId, number> = { solo: 1, duo: 2, trio: 3, party: 8 };
 /** 已经实现（三人模式可玩）的游戏：id 必须与 catalog.ts 一致 */
 const LIVE = new Set([
   'undercover', 'draw', 'quiz', 'werewolf', 'monopoly', 'cards', 'turtlesoup', 'detective',
-  'likely', 'tacit', 'dice', 'number', 'memory',
+  'likely', 'tacit', 'dice', 'number', 'bomb', 'memory',
   'truefalse', 'rps', 'idiom', 'truth', 'reaction', 'tictactoe', 'gomoku', 'taboo', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'scrabble',
   ...QUIZ_GAMES.map((q) => q.id),
 ]);
@@ -137,6 +137,7 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('p-cls-poker', '扑克牌小游戏', '♠️', 'classic', 'SDTP'),
   g('p-cls-slide', '数字华容道', '🔢', 'classic', 'S'),
   g('number', '猜数字', '🔟', 'classic', 'SDTP'),
+  g('bomb', '数字炸弹', '💣', 'party', 'DTP'),
   g('p-cls-sudoku', '数独', '9️⃣', 'classic', 'S'),
   g('p-cls-reversi', '黑白棋', '⚪', 'classic', 'SD'),
   g('monopoly', '大富翁', '🏠', 'classic', 'T'),
