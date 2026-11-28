@@ -76,6 +76,7 @@ try {
   run('暗标拍卖', 'games11.test.mjs');
   run('接力画画', 'games12.test.mjs');
   run('黑白棋', 'games13.test.mjs');
+  run('单人益智：华容道/2048/扫雷/数独', 'games14.test.mjs');
   run('题库系统', 'bank.test.mjs', [], { tsx: true });
   run('稳定性：乱发数据/断线重连/并发', 'robust.test.mjs');
   run('全平台矩阵：每款游戏 × 每种模式', 'matrix.test.mjs');

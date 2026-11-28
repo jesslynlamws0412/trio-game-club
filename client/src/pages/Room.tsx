@@ -17,6 +17,10 @@ import Bomb from '../games/Bomb';
 import Auction from '../games/Auction';
 import Relay from '../games/Relay';
 import Reversi from '../games/Reversi';
+import Slide from '../games/Slide';
+import G2048 from '../games/G2048';
+import Mines from '../games/Mines';
+import Sudoku from '../games/Sudoku';
 import Memory from '../games/Memory';
 import Rps from '../games/Rps';
 import Idiom from '../games/Idiom';
@@ -55,6 +59,10 @@ const GAME_COMPONENTS: Record<string, (p: GameProps) => JSX.Element> = {
   auction: Auction,
   relay: Relay,
   reversi: Reversi,
+  slide: Slide,
+  g2048: G2048,
+  mines: Mines,
+  sudoku: Sudoku,
   memory: Memory,
   truefalse: Pick,
   rps: Rps,

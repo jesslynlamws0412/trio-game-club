@@ -64,7 +64,7 @@ const MAX: Record<ModeId, number> = { solo: 1, duo: 2, trio: 3, party: 8 };
 /** 已经实现（三人模式可玩）的游戏：id 必须与 catalog.ts 一致 */
 const LIVE = new Set([
   'undercover', 'draw', 'quiz', 'werewolf', 'monopoly', 'cards', 'turtlesoup', 'detective',
-  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'memory',
+  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'memory',
   'truefalse', 'rps', 'idiom', 'truth', 'reaction', 'tictactoe', 'gomoku', 'taboo', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'scrabble',
   ...QUIZ_GAMES.map((q) => q.id),
 ]);
@@ -135,12 +135,14 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('memory', '记忆翻牌', '🃏', 'classic', 'SDTP'),
   g('dice', '吹牛骰子', '🎲', 'classic', 'DTP'),
   g('p-cls-poker', '扑克牌小游戏', '♠️', 'classic', 'SDTP'),
-  g('p-cls-slide', '数字华容道', '🔢', 'classic', 'S'),
+  g('slide', '数字华容道', '🔢', 'classic', 'S'),
   g('number', '猜数字', '🔟', 'classic', 'SDTP'),
   g('bomb', '数字炸弹', '💣', 'party', 'DTP'),
   g('auction', '暗标拍卖', '🔨', 'party', 'DTP'),
   g('relay', '接力画画', '🖍️', 'party', 'DTP'),
-  g('p-cls-sudoku', '数独', '9️⃣', 'classic', 'S'),
+  g('sudoku', '数独', '9️⃣', 'classic', 'S'),
+  g('g2048', '2048', '🟧', 'classic', 'S'),
+  g('mines', '扫雷', '🚩', 'classic', 'S'),
   g('reversi', '黑白棋', '⚪', 'classic', 'SD'),
   g('monopoly', '大富翁', '🏠', 'classic', 'T'),
   // E 聚会互动

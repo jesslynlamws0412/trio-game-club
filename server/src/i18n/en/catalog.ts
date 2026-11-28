@@ -30,6 +30,12 @@ export const CATALOG: Record<string, string> = {
   '暗标拍卖': 'Sealed Auction',
   '秘密出价，抢下最值钱的拍品': 'Bid in secret and win the most valuable lots',
   '接力画画': 'Drawing Relay',
+  '滑动数字，排成 1 到 15': 'Slide the tiles into order, 1 to 15',
+  '2048': '2048',
+  '滑动合并，凑出更大的数字': 'Slide and merge to make bigger numbers',
+  '扫雷': 'Minesweeper',
+  '9×9 棋盘，避开 10 颗雷': 'A 9×9 board with 10 hidden mines',
+  '每行每列每宫都填 1 到 9': 'Fill every row, column and box with 1 to 9',
   '夹住对方的棋子翻成自己的颜色': "Flank the opponent's discs to turn them your colour",
   '画词、猜画、再画，看词怎么一路变形': 'Draw, guess, draw again — and watch the word morph',
   '记忆翻牌': 'Memory Match',
@@ -209,6 +215,20 @@ export const CATALOG: Record<string, string> = {
   '获胜 +3，平局各 +1，输 0。轮到你 60 秒不下，系统会替你下一步。':
     'Win +3, draw +1 each, loss 0. If you do nothing for 60 seconds on your turn, the system plays a move for you.',
 
+  '4×4 的棋盘上有 15 个数字和一个空格。点和空格相邻的数字，把它滑进空格。': 'A 4×4 board holds 15 numbered tiles and one empty space. Tap a tile next to the space to slide it in.',
+  '把数字排成 1~15 的顺序（空格在右下角）就赢了。开局一定有解。': 'Put the tiles in order 1–15 (space in the bottom-right corner) to win. Every puzzle is solvable.',
+  '用的步数越少得分越高：120 步内 +3，220 步内 +2，更多 +1。': 'The fewer moves the better: within 120 moves +3, within 220 +2, more +1.',
+  '4×4 的棋盘。向一个方向滑动，所有数字都会往那边靠，相同的两个数字相撞会合并成它们的和。': 'A 4×4 board. Slide in one direction and every tile moves that way; two equal tiles that collide merge into their sum.',
+  '每次有效滑动后，服务器会在空格里随机冒出一个 2（90%）或 4（10%）。': 'After every valid slide the server drops a random 2 (90%) or 4 (10%) into an empty cell.',
+  '没有空格、也没有能合并的数字时游戏结束。得分是所有合并出的数字之和。': 'The game ends when there is no empty cell and nothing can merge. Your score is the sum of all merged tiles.',
+  '得分 600 以上 +1，2000 以上 +2，5000 以上 +3。': 'Score 600+ gives +1, 2000+ gives +2, 5000+ gives +3.',
+  '9×9 的棋盘藏着 10 颗雷。点开格子，数字表示周围 8 格里有几颗雷；0 会自动连开一片。': 'A 9×9 board hides 10 mines. Open a cell and the number shows how many of the 8 surrounding cells hold a mine; a 0 opens its neighbours automatically.',
+  '确定是雷的格子可以插旗（手机长按、电脑右键，或打开插旗模式）。第一下一定安全。': 'Flag cells you are sure are mines (long-press on a phone, right-click on a computer, or turn on flag mode). Your first click is always safe.',
+  '打开全部 71 个安全格就赢，+3 分；踩到雷就输，0 分。雷的位置在游戏结束前不会发给你。': 'Open all 71 safe cells to win (+3); hit a mine and you lose (0). Mine positions are not sent to you until the game ends.',
+  '9×9 的格子，开局已经有一些数字（不能修改）。把空格填满，使每一行、每一列、每个 3×3 的宫都包含 1~9 且不重复。': 'A 9×9 grid starts with some fixed numbers. Fill the empty cells so every row, column and 3×3 box contains 1–9 with no repeats.',
+  '选中一个格子，点下面的数字填入；填错的数字如果和同行、同列、同宫重复会标红。': 'Select a cell and tap a number below to fill it in. A number that repeats in its row, column or box turns red.',
+  '全部填满且没有冲突就赢，+3 分。答案不会发给你。': 'Fill the whole grid with no conflicts to win (+3). The answer is never sent to you.',
+
   '1~4 人，15×15 棋盘，100 张字母牌（含 2 张空白牌，可当任何字母），每人 7 张。要会拼英文单词！':
     '1–4 players, a 15×15 board and 100 letter tiles (including 2 blanks that can stand for any letter), 7 tiles each. You need to know English words!',
   '轮到你：把字母牌放在同一行或同一列，拼成英文单词（第一手要经过中心 ★，之后要和棋盘上已有的牌相连）；所有新形成的单词（包括旁边连在一起的）都要在词典里，否则不能提交。':
@@ -304,6 +324,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'slide', 'g2048', 'mines', 'sudoku', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

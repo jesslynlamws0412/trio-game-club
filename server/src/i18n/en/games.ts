@@ -276,6 +276,13 @@ export const GAMES: Record<string, string> = {
   '白': 'White',
   '这一局已经结束': 'This game is over',
   '位置无效': 'Invalid position',
+  '只能移动和空格相邻的数字': 'You can only move a tile next to the empty space',
+  '方向无效': 'Invalid direction',
+  '这个方向动不了': "Nothing moves in that direction",
+  '这个格子已经打开了': 'That cell is already open',
+  '这个格子插了旗，先取消旗子': 'That cell is flagged — remove the flag first',
+  '这是题目给的数字，不能修改': 'That number is part of the puzzle and cannot be changed',
+  '请填 1~9，0 表示清除': 'Enter 1–9, or 0 to clear',
   '这里不能落子：必须夹住对方的棋子': 'You cannot play here — you must flank some of the opponent\'s discs',
   '这个位置已经有棋子了': 'That square is already taken',
 
