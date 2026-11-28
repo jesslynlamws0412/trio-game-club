@@ -13,11 +13,13 @@ function nextActor(game: string | null, view: any, ids: string[]): string | null
   if (!game || !view) return null;
   switch (game) {
     case 'number':
+    case 'bomb':
     case 'memory':
     case 'dice':
     case 'idiom':
     case 'tictactoe':
     case 'gomoku':
+    case 'reversi':
     case 'snakes':
     case 'ludo':
     case 'uno':
@@ -32,9 +34,13 @@ function nextActor(game: string | null, view: any, ids: string[]): string | null
       if (view.phase === 'vote') return ids.find((id) => !view.voted.includes(id)) ?? null;
       return null;
     case 'rps':
+    case 'auction':
     case 'tacit':
       // 秘密选择：谁还没选，就轮到谁；两人都选完后进入揭晓，不需要再交接
       return view.phase === 'pick' ? (ids.find((id) => !view.answered.includes(id)) ?? null) : null;
+    case 'relay':
+      // 每人各画各的 / 各写各的：谁还没提交，就轮到谁
+      return view.over ? null : (ids.find((id) => !view.submitted.includes(id)) ?? null);
     case 'truth':
       if (view.phase === 'choose') return view.playerId ?? null;
       if (view.phase === 'judge') return ids.find((id) => id !== view.playerId && !view.voted.includes(id)) ?? null;

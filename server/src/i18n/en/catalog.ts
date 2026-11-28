@@ -25,6 +25,13 @@ export const CATALOG: Record<string, string> = {
   '看自己的骰子，猜全场的点数': 'Look at your dice and bid on the whole table',
   '猜数字': 'Bulls & Cows',
   '1A2B，轮流猜出密码': 'Take turns cracking the secret code (1A2B)',
+  '数字炸弹': 'Number Bomb',
+  '轮流报数，别踩中炸弹': "Take turns naming numbers — don't hit the bomb",
+  '暗标拍卖': 'Sealed Auction',
+  '秘密出价，抢下最值钱的拍品': 'Bid in secret and win the most valuable lots',
+  '接力画画': 'Drawing Relay',
+  '夹住对方的棋子翻成自己的颜色': "Flank the opponent's discs to turn them your colour",
+  '画词、猜画、再画，看词怎么一路变形': 'Draw, guess, draw again — and watch the word morph',
   '记忆翻牌': 'Memory Match',
   '轮流翻牌，配对得分': 'Flip cards in turns and match pairs',
   '真假判断': 'True or False',
@@ -236,6 +243,25 @@ export const CATALOG: Record<string, string> = {
   '最先猜中的人 +3 分。每人最多猜 8 次，全部用完仍无人猜中则平局，公布答案。':
     'The first to crack it gets +3. Each player has at most 8 guesses; if nobody cracks it the game is a draw and the answer is revealed.',
 
+  '服务器在 1 到 99 之间藏了一颗炸弹，所有人都看不到它在哪。': 'The server hides a bomb somewhere between 1 and 99. Nobody can see where.',
+  '玩家轮流报一个范围内的整数。报小了，范围的下限升到这个数；报大了，上限降到这个数。': 'Players take turns naming a whole number in the current range. Too low raises the lower limit to that number; too high lowers the upper limit.',
+  '报中炸弹的人出局，得 0 分，其余人各 +2 分。': 'Whoever names the bomb is out with 0 points; everyone else gets +2.',
+  '范围只剩一个数时，轮到的人只能踩中它。轮到的人长时间不报，系统会替他报范围里最小的数。': 'When only one number is left, the player whose turn it is must hit it. If a player takes too long, the system names the smallest number in range for them.',
+
+  '共 8 轮，每轮拍卖一件拍品，价值（1~10 分）所有人都看得到。每人总预算 100 金币。': 'There are 8 rounds, each auctioning one lot whose value (1–10 points) everyone can see. Each player has a total budget of 100 coins.',
+  '所有人同时秘密出价，出价最高的人得到拍品并付出价钱。最高价相同则流拍，谁也不付钱；没出价算 0。': 'Everyone bids in secret at the same time. The highest bidder wins the lot and pays their bid. If the top bid is tied, the lot goes unsold and nobody pays; no bid counts as 0.',
+  '金币花完就不能再出价，要把预算分配到真正值得的拍品上。': 'Once your coins are gone you cannot bid, so spend your budget on the lots that really matter.',
+
+  '每人拿到一个秘密的词，开一本“书”。第 1 步，所有人同时画自己的词（60 秒）。': 'Everyone gets a secret word and starts a "book". In step 1, everyone draws their own word at the same time (60 seconds).',
+  '之后书传给下一个人，共 4 步：画词 → 看画写词（30 秒）→ 看词作画 → 看画写词。你每次只能看到手里那一页。': 'Then the book is passed on, 4 steps in all: draw the word → look at the drawing and write the word (30 seconds) → draw that word → look and write again. You only ever see the page in front of you.',
+  '4 步结束后公开每一本书，看原来的词是怎么一路变形的。': 'After 4 steps every book is revealed, so you can see how the original word changed along the way.',
+  '写出的词和原词一致，写的人 +2、画那幅画的人 +1。按分数排名：第一 +3、第二 +2、第三 +1。': 'If a word you write matches the original, you get +2 and the drawer of that picture gets +1. Ranking rewards: 1st +3, 2nd +2, 3rd +1.',
+
+  '8×8 的棋盘，黑棋先下。落子的位置必须能夹住对方的棋子（横、竖、斜都算），被夹住的棋子全部翻成你的颜色。': 'On an 8×8 board, Black moves first. Every move must flank some of the opponent\'s discs (in a row, column or diagonal); all flanked discs flip to your colour.',
+  '没有可以落子的位置时自动跳过；双方都无子可下或棋盘下满，棋子多的人获胜。': 'If you have no legal move your turn is skipped. When neither side can move or the board is full, whoever has more discs wins.',
+  '一个人玩时对手是电脑（会抢角，也会避免把角送给你）。先手每局轮换。': 'When playing alone the opponent is the computer (it grabs corners and avoids giving you one). Who moves first alternates each game.',
+  '8 轮结束后，拍品价值总和最高的人获胜，同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。': 'After 8 rounds, the player with the highest total lot value wins; ties go to whoever has more coins left. Rewards: 1st +3, 2nd +2, 3rd +1.',
+
   '共 7 轮，每轮所有人同时秘密出拳（石头、剪刀、布），15 秒内未出算弃权。':
     '7 rounds. In each round everyone secretly picks rock, paper or scissors at the same time; not choosing within 15 seconds counts as a forfeit.',
   '每赢一位对手得 1 分。多人时可以同时赢多人，也可能全部平局。':
@@ -278,6 +304,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

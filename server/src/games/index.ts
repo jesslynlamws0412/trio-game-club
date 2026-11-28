@@ -10,6 +10,10 @@ import { MonopolyGame } from './monopoly.js';
 import { PickGame } from './pick.js';
 import { DiceGame } from './dice.js';
 import { NumberGame } from './number.js';
+import { BombGame } from './bomb.js';
+import { AuctionGame } from './auction.js';
+import { RelayGame } from './relay.js';
+import { ReversiGame } from './reversi.js';
 import { MemoryGame } from './memory.js';
 import { RpsGame } from './rps.js';
 import { IdiomGame } from './idiom.js';
@@ -41,6 +45,10 @@ const factories: Record<string, (ctx: GameCtx) => GameEngine> = {
   tacit: (c) => new PickGame(c, 'tacit'),
   dice: (c) => new DiceGame(c),
   number: (c) => new NumberGame(c),
+  bomb: (c) => new BombGame(c),
+  auction: (c) => new AuctionGame(c),
+  relay: (c) => new RelayGame(c),
+  reversi: (c) => new ReversiGame(c),
   memory: (c) => new MemoryGame(c),
   truefalse: (c) => new PickGame(c, 'truefalse'),
   rps: (c) => new RpsGame(c),

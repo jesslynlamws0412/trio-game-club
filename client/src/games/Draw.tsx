@@ -4,20 +4,20 @@ import { nameOf, useCountdown, type GameProps } from './shared';
 import { t } from '../i18n';
 
 // 画布逻辑坐标：x、y 都是 0~1000 的整数（服务器也用这个范围），画布显示为 4:3
-const W = 1000;
-const H = 750;
-const BG = '#fffaf0';
-const COLORS = ['#3b2a1e', '#7a1f2b', '#234d3a', '#b8923a', '#2f5d9e', '#d9822b', '#7b4fa0', '#e58aa0'];
-const SIZES = [4, 10, 22];
+export const W = 1000;
+export const H = 750;
+export const BG = '#fffaf0';
+export const COLORS = ['#3b2a1e', '#7a1f2b', '#234d3a', '#b8923a', '#2f5d9e', '#d9822b', '#7b4fa0', '#e58aa0'];
+export const SIZES = [4, 10, 22];
 
-interface Stroke {
+export interface Stroke {
   id: string;
   color: string;
   size: number;
   points: [number, number][];
 }
 
-function paint(ctx: CanvasRenderingContext2D, s: Stroke, from = 0) {
+export function paint(ctx: CanvasRenderingContext2D, s: Stroke, from = 0) {
   ctx.strokeStyle = s.color;
   ctx.fillStyle = s.color;
   ctx.lineWidth = s.size;

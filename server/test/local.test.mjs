@@ -47,7 +47,7 @@ await wait();
 assert.equal(host.state.players.length, 2);
 ok('持有密钥的设备替第二位玩家加入成功');
 
-assert.deepEqual(host.state.catalog.map((x) => x.id).sort(), ['dice', 'gomoku', 'idiom', 'jenga', 'liar', 'ludo', 'memory', 'millionaire', 'number', 'rps', 'scrabble', 'snakes', 'tacit', 'tictactoe', 'truth', 'uno']);
+assert.deepEqual(host.state.catalog.map((x) => x.id).sort(), ['auction', 'bomb', 'dice', 'gomoku', 'idiom', 'jenga', 'liar', 'ludo', 'memory', 'millionaire', 'number', 'relay', 'reversi', 'rps', 'scrabble', 'snakes', 'tacit', 'tictactoe', 'truth', 'uno']);
 assert.ok(host.state.catalog.every((x) => x.local && x.modes.includes('duo')));
 assert.equal((await emit(host, 'room:vote', { gameId: 'q-cnlit' })).ok, false);
 assert.equal((await emit(host, 'room:vote', { gameId: 'draw' })).ok, false);

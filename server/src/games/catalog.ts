@@ -41,6 +41,9 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
   tacit: ['duo', 'trio', 'party'],
   dice: ['duo', 'trio', 'party'],
   number: ['solo', 'duo', 'trio', 'party'],
+  bomb: ['duo', 'trio', 'party'],
+  auction: ['duo', 'trio', 'party'],
+  relay: ['duo', 'trio', 'party'],
   memory: ['solo', 'duo', 'trio', 'party'],
   truefalse: ['solo', 'duo', 'trio', 'party'],
   rps: ['solo', 'duo', 'trio', 'party'],
@@ -48,6 +51,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
   truth: ['duo', 'trio', 'party'],
   tictactoe: ['solo', 'duo'],
   gomoku: ['solo', 'duo'],
+  reversi: ['solo', 'duo'],
   taboo: ['duo', 'trio', 'party'],
   snakes: ['duo', 'trio', 'party'],
   ludo: ['duo', 'trio', 'party'],
@@ -65,7 +69,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
 const QUIZ_IDS = new Set(QUIZ_GAMES.map((g) => g.id));
 
 /** 支持本地轮流的游戏。客户端的交接逻辑（client/src/pages/LocalRoom.tsx）要对每款游戏说明现在轮到谁操作。 */
-export const LOCAL_GAMES = new Set(['number', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
+export const LOCAL_GAMES = new Set(['number', 'bomb', 'auction', 'relay', 'reversi', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
 
 /** 题库类游戏（除了最早的答题竞赛）按 bank/games.ts 的配置统一生成 */
 const QUIZ_ENTRIES: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = QUIZ_GAMES.filter((g) => g.id !== 'quiz').map((g) => ({
@@ -238,6 +242,45 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
     ],
   },
   {
+    id: 'bomb',
+    name: '数字炸弹',
+    icon: '💣',
+    tagline: '轮流报数，别踩中炸弹',
+    ready: true,
+    rules: [
+      '服务器在 1 到 99 之间藏了一颗炸弹，所有人都看不到它在哪。',
+      '玩家轮流报一个范围内的整数。报小了，范围的下限升到这个数；报大了，上限降到这个数。',
+      '报中炸弹的人出局，得 0 分，其余人各 +2 分。',
+      '范围只剩一个数时，轮到的人只能踩中它。轮到的人长时间不报，系统会替他报范围里最小的数。',
+    ],
+  },
+  {
+    id: 'auction',
+    name: '暗标拍卖',
+    icon: '🔨',
+    tagline: '秘密出价，抢下最值钱的拍品',
+    ready: true,
+    rules: [
+      '共 8 轮，每轮拍卖一件拍品，价值（1~10 分）所有人都看得到。每人总预算 100 金币。',
+      '所有人同时秘密出价，出价最高的人得到拍品并付出价钱。最高价相同则流拍，谁也不付钱；没出价算 0。',
+      '金币花完就不能再出价，要把预算分配到真正值得的拍品上。',
+      '8 轮结束后，拍品价值总和最高的人获胜，同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。',
+    ],
+  },
+  {
+    id: 'relay',
+    name: '接力画画',
+    icon: '🖍️',
+    tagline: '画词、猜画、再画，看词怎么一路变形',
+    ready: true,
+    rules: [
+      '每人拿到一个秘密的词，开一本“书”。第 1 步，所有人同时画自己的词（60 秒）。',
+      '之后书传给下一个人，共 4 步：画词 → 看画写词（30 秒）→ 看词作画 → 看画写词。你每次只能看到手里那一页。',
+      '4 步结束后公开每一本书，看原来的词是怎么一路变形的。',
+      '写出的词和原词一致，写的人 +2、画那幅画的人 +1。按分数排名：第一 +3、第二 +2、第三 +1。',
+    ],
+  },
+  {
     id: 'memory',
     name: '记忆翻牌',
     icon: '🃏',
@@ -334,6 +377,19 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
     rules: [
       '两人轮流在 15×15 的棋盘上落子（先手执黑），横、竖、斜任意一条线上连成五个或更多的人获胜。',
       '一个人玩时对手是电脑，它会进攻也会防守。先手每局轮换。',
+      '获胜 +3，平局各 +1，输 0。轮到你 60 秒不下，系统会替你下一步。',
+    ],
+  },
+  {
+    id: 'reversi',
+    name: '黑白棋',
+    icon: '⚪',
+    tagline: '夹住对方的棋子翻成自己的颜色',
+    ready: true,
+    rules: [
+      '8×8 的棋盘，黑棋先下。落子的位置必须能夹住对方的棋子（横、竖、斜都算），被夹住的棋子全部翻成你的颜色。',
+      '没有可以落子的位置时自动跳过；双方都无子可下或棋盘下满，棋子多的人获胜。',
+      '一个人玩时对手是电脑（会抢角，也会避免把角送给你）。先手每局轮换。',
       '获胜 +3，平局各 +1，输 0。轮到你 60 秒不下，系统会替你下一步。',
     ],
   },

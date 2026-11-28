@@ -13,6 +13,10 @@ import Monopoly from '../games/Monopoly';
 import Pick from '../games/Pick';
 import DiceGame from '../games/Dice';
 import NumberGuess from '../games/NumberGuess';
+import Bomb from '../games/Bomb';
+import Auction from '../games/Auction';
+import Relay from '../games/Relay';
+import Reversi from '../games/Reversi';
 import Memory from '../games/Memory';
 import Rps from '../games/Rps';
 import Idiom from '../games/Idiom';
@@ -47,6 +51,10 @@ const GAME_COMPONENTS: Record<string, (p: GameProps) => JSX.Element> = {
   tacit: Pick,
   dice: DiceGame,
   number: NumberGuess,
+  bomb: Bomb,
+  auction: Auction,
+  relay: Relay,
+  reversi: Reversi,
   memory: Memory,
   truefalse: Pick,
   rps: Rps,
