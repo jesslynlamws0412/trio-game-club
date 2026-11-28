@@ -14,6 +14,15 @@ import { BombGame } from './bomb.js';
 import { AuctionGame } from './auction.js';
 import { RelayGame } from './relay.js';
 import { ReversiGame } from './reversi.js';
+import { SlideGame } from './slide.js';
+import { Game2048 } from './g2048.js';
+import { MinesGame } from './mines.js';
+import { SudokuGame } from './sudoku.js';
+import { MemChallengeGame } from './memchallenge.js';
+import { MazeGame } from './maze.js';
+import { WhackGame } from './whack.js';
+import { SnakeGame } from './snake.js';
+import { StroopGame } from './stroop.js';
 import { MemoryGame } from './memory.js';
 import { RpsGame } from './rps.js';
 import { IdiomGame } from './idiom.js';
@@ -49,6 +58,17 @@ const factories: Record<string, (ctx: GameCtx) => GameEngine> = {
   auction: (c) => new AuctionGame(c),
   relay: (c) => new RelayGame(c),
   reversi: (c) => new ReversiGame(c),
+  slide: (c) => new SlideGame(c),
+  g2048: (c) => new Game2048(c),
+  mines: (c) => new MinesGame(c),
+  sudoku: (c) => new SudokuGame(c),
+  digits: (c) => new MemChallengeGame(c, 'digits'),
+  pattern: (c) => new MemChallengeGame(c, 'pattern'),
+  simon: (c) => new MemChallengeGame(c, 'simon'),
+  maze: (c) => new MazeGame(c),
+  whack: (c) => new WhackGame(c),
+  snake: (c) => new SnakeGame(c),
+  stroop: (c) => new StroopGame(c),
   memory: (c) => new MemoryGame(c),
   truefalse: (c) => new PickGame(c, 'truefalse'),
   rps: (c) => new RpsGame(c),

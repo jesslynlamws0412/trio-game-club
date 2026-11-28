@@ -699,3 +699,76 @@ h1, h2, h3, .question { text-wrap: balance; }
 .disc { width: 82%; height: 82%; border-radius: 50%; border: 2px solid var(--brown); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35); animation: pop 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
 .disc.d0 { background: #2a211b; }
 .disc.d1 { background: #fffdf7; }
+
+/* ===== 单人益智：华容道 / 2048 / 扫雷 / 数独 ===== */
+.puz-board { display: grid; gap: 4px; margin: 10px auto; max-width: 420px; padding: 6px; background: #fff3c4; border: 3px solid var(--brown); border-radius: 14px; box-shadow: 4px 4px 0 var(--brown); }
+.puz-cell { aspect-ratio: 1; padding: 0; display: grid; place-items: center; font: inherit; font-weight: 900; border: 2.5px solid var(--brown); border-radius: 10px; background: #fff; color: var(--brown); font-variant-numeric: tabular-nums; }
+button.puz-cell { cursor: pointer; }
+button.puz-cell:disabled { cursor: default; opacity: 1; }
+/* 华容道 */
+.slide-tile { font-size: clamp(20px, 7vw, 30px); box-shadow: 2px 2px 0 var(--brown); background: var(--yellow); }
+.slide-tile.home { background: #cfeee6; }
+.slide-tile.blank { background: transparent; border-style: dashed; box-shadow: none; border-color: rgba(28, 20, 16, 0.25); }
+/* 2048 */
+.g2048 { background: #ffe9a8; user-select: none; }
+.g48 { font-size: clamp(16px, 6vw, 26px); background: rgba(255, 255, 255, 0.55); border-color: rgba(28, 20, 16, 0.2); }
+.g48.v2 { background: #fff; border-color: var(--brown); }
+.g48.v4 { background: #ffe3dc; border-color: var(--brown); }
+.g48.v8 { background: #ffb59e; border-color: var(--brown); }
+.g48.v16 { background: #ff9ec7; border-color: var(--brown); }
+.g48.v32 { background: #ff8a65; border-color: var(--brown); }
+.g48.v64 { background: var(--wine); color: #fff; border-color: var(--brown); }
+.g48.v128 { background: var(--yellow); border-color: var(--brown); font-size: clamp(14px, 5vw, 22px); }
+.g48.v256 { background: #9fd8c9; border-color: var(--brown); font-size: clamp(14px, 5vw, 22px); }
+.g48.v512 { background: var(--green); color: #fff; border-color: var(--brown); font-size: clamp(14px, 5vw, 22px); }
+.g48.v1024, .g48.v2048, .g48.v4096 { background: var(--blue); color: #fff; border-color: var(--brown); font-size: clamp(12px, 4vw, 18px); }
+.g48[class*='v'] { animation: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.dpad { display: grid; grid-template-areas: '. up .' 'left down right'; grid-template-columns: repeat(3, 56px); gap: 6px; justify-content: center; margin: 12px 0; }
+.dpad .up { grid-area: up; } .dpad .left { grid-area: left; } .dpad .down { grid-area: down; } .dpad .right { grid-area: right; }
+.dpad .btn { padding: 10px 0; font-size: 20px; }
+/* 扫雷 */
+.mines { gap: 2px; padding: 4px; }
+.mine-cell { font-size: clamp(11px, 4vw, 17px); border-radius: 6px; border-width: 2px; background: #cfeee6; touch-action: manipulation; user-select: none; }
+.mine-cell.open { background: #fffdf7; border-color: rgba(28, 20, 16, 0.3); }
+.mine-cell.n1 { color: #2a5bd7; } .mine-cell.n2 { color: #17806f; } .mine-cell.n3 { color: #d93f23; } .mine-cell.n4 { color: #6b3fa0; }
+.mine-cell.n5, .mine-cell.n6, .mine-cell.n7, .mine-cell.n8 { color: #a82c14; }
+.mine-cell.bomb { background: #ffd9d2; }
+.mine-cell.boom { background: var(--wine); }
+/* 数独 */
+.sudoku { gap: 0; padding: 3px; max-width: 440px; }
+.sd-cell { aspect-ratio: 1; border-radius: 0; border-width: 1px; border-color: rgba(28, 20, 16, 0.3); font-size: clamp(14px, 5vw, 22px); font-weight: 700; background: #fff; color: #2a5bd7; }
+.sd-cell.given { color: var(--brown); background: #fff3c4; font-weight: 900; }
+.sd-cell.sel { outline: 3px solid var(--blue); outline-offset: -3px; background: #dbe6ff; }
+.sd-cell.bad { color: var(--wine); background: #ffe3dc; }
+.sd-cell.rb { border-right: 2.5px solid var(--brown); }
+.sd-cell.bb { border-bottom: 2.5px solid var(--brown); }
+.numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 420px; margin: 8px auto; }
+.numpad .btn { padding: 10px 0; font-size: 18px; }
+
+/* ===== 单人街机：记忆 / 迷宫 / 打地鼠 / 贪吃蛇 / 颜色 ===== */
+.hint.bad { color: var(--wine); font-weight: 700; }
+.mem-grid { max-width: 340px; }
+.mem-cell { background: #fffdf7; border-radius: 12px; cursor: pointer; }
+.mem-cell.lit { background: var(--yellow); box-shadow: 0 0 0 3px var(--brown) inset; }
+.mem-cell:disabled { cursor: default; opacity: 1; }
+.simon { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 300px; margin: 12px auto; }
+.simon-pad { aspect-ratio: 1; border: 3px solid var(--brown); border-radius: 18px; box-shadow: 3px 3px 0 var(--brown); cursor: pointer; opacity: 0.55; transition: opacity 0.1s, transform 0.1s; }
+.simon-pad.red { background: #d93f23; } .simon-pad.blue { background: #4a69e8; } .simon-pad.green { background: #17806f; } .simon-pad.yellow { background: #ffc933; }
+.simon-pad.on { opacity: 1; transform: scale(1.06); }
+.simon-pad:active:not(:disabled) { opacity: 1; transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--brown); }
+.simon-pad:disabled { cursor: default; }
+.maze { gap: 0; padding: 3px; max-width: 460px; background: var(--brown); }
+.maze-cell { aspect-ratio: 1; display: grid; place-items: center; background: #fffdf7; font-size: clamp(6px, 2.4vw, 14px); line-height: 1; }
+.maze-cell.wall { background: var(--brown); }
+.whack { max-width: 340px; gap: 10px; }
+.hole { border-radius: 50%; background: #5b4a3d; font-size: clamp(28px, 11vw, 54px); cursor: pointer; touch-action: manipulation; box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.35); user-select: none; }
+.hole.up { background: #9c7b52; animation: pop 0.12s cubic-bezier(0.22, 1, 0.36, 1); }
+.hole.gold { background: var(--yellow); }
+.snk { gap: 1px; padding: 3px; max-width: 420px; background: var(--brown); user-select: none; }
+.snk-cell { aspect-ratio: 1; background: #fffdf7; display: grid; place-items: center; font-size: clamp(7px, 3vw, 16px); line-height: 1; }
+.snk-cell.body { background: var(--green); }
+.snk-cell.head { background: var(--wine); border-radius: 6px; }
+.stroop-word { font-size: clamp(56px, 22vw, 96px); }
+.stroop-choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 420px; margin: 12px auto; }
+.stroop-btn { aspect-ratio: 1; border: 3px solid var(--brown); border-radius: 16px; box-shadow: 3px 3px 0 var(--brown); cursor: pointer; }
+.stroop-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--brown); }
