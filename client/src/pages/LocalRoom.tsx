@@ -33,6 +33,7 @@ function nextActor(game: string | null, view: any, ids: string[]): string | null
       if (view.phase === 'vote') return ids.find((id) => !view.voted.includes(id)) ?? null;
       return null;
     case 'rps':
+    case 'auction':
     case 'tacit':
       // 秘密选择：谁还没选，就轮到谁；两人都选完后进入揭晓，不需要再交接
       return view.phase === 'pick' ? (ids.find((id) => !view.answered.includes(id)) ?? null) : null;

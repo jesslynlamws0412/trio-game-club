@@ -14,6 +14,7 @@ import Pick from '../games/Pick';
 import DiceGame from '../games/Dice';
 import NumberGuess from '../games/NumberGuess';
 import Bomb from '../games/Bomb';
+import Auction from '../games/Auction';
 import Memory from '../games/Memory';
 import Rps from '../games/Rps';
 import Idiom from '../games/Idiom';
@@ -49,6 +50,7 @@ const GAME_COMPONENTS: Record<string, (p: GameProps) => JSX.Element> = {
   dice: DiceGame,
   number: NumberGuess,
   bomb: Bomb,
+  auction: Auction,
   memory: Memory,
   truefalse: Pick,
   rps: Rps,

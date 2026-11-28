@@ -351,6 +351,17 @@ export const EN: Record<string, string> = {
   '太小了 ↑': 'Too low ↑',
   '太大了 ↓': 'Too high ↓',
   '还没有人报数': 'Nobody has named a number yet',
+
+  // ───── 暗标拍卖 ─────
+  '暗标拍卖': 'Sealed Auction',
+  '价值 {n} 分': 'Worth {n} points',
+  '你出价 {n}，等待其他人……': 'You bid {n}. Waiting for the others…',
+  '（已出价 {a} / {b}）': ' ({a} / {b} have bid)',
+  '出价 0 到 {n}': 'Bid 0 to {n}',
+  '出价': 'Bid',
+  '{name} 以 {n} 金币拍得！': '{name} won it for {n} coins!',
+  '最高价相同或无人出价，流拍。': 'The top bid is tied or nobody bid — the lot goes unsold.',
+  '同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。': 'Ties go to whoever has more coins left. Rewards: 1st +3, 2nd +2, 3rd +1.',
   '等待 {name} 猜……': 'Waiting for {name} to guess…',
   '超时，跳过': 'Timed out, skipped',
   '还没有人猜': 'Nobody has guessed yet',
