@@ -30,6 +30,7 @@ export const CATALOG: Record<string, string> = {
   '暗标拍卖': 'Sealed Auction',
   '秘密出价，抢下最值钱的拍品': 'Bid in secret and win the most valuable lots',
   '接力画画': 'Drawing Relay',
+  '夹住对方的棋子翻成自己的颜色': "Flank the opponent's discs to turn them your colour",
   '画词、猜画、再画，看词怎么一路变形': 'Draw, guess, draw again — and watch the word morph',
   '记忆翻牌': 'Memory Match',
   '轮流翻牌，配对得分': 'Flip cards in turns and match pairs',
@@ -255,6 +256,10 @@ export const CATALOG: Record<string, string> = {
   '之后书传给下一个人，共 4 步：画词 → 看画写词（30 秒）→ 看词作画 → 看画写词。你每次只能看到手里那一页。': 'Then the book is passed on, 4 steps in all: draw the word → look at the drawing and write the word (30 seconds) → draw that word → look and write again. You only ever see the page in front of you.',
   '4 步结束后公开每一本书，看原来的词是怎么一路变形的。': 'After 4 steps every book is revealed, so you can see how the original word changed along the way.',
   '写出的词和原词一致，写的人 +2、画那幅画的人 +1。按分数排名：第一 +3、第二 +2、第三 +1。': 'If a word you write matches the original, you get +2 and the drawer of that picture gets +1. Ranking rewards: 1st +3, 2nd +2, 3rd +1.',
+
+  '8×8 的棋盘，黑棋先下。落子的位置必须能夹住对方的棋子（横、竖、斜都算），被夹住的棋子全部翻成你的颜色。': 'On an 8×8 board, Black moves first. Every move must flank some of the opponent\'s discs (in a row, column or diagonal); all flanked discs flip to your colour.',
+  '没有可以落子的位置时自动跳过；双方都无子可下或棋盘下满，棋子多的人获胜。': 'If you have no legal move your turn is skipped. When neither side can move or the board is full, whoever has more discs wins.',
+  '一个人玩时对手是电脑（会抢角，也会避免把角送给你）。先手每局轮换。': 'When playing alone the opponent is the computer (it grabs corners and avoids giving you one). Who moves first alternates each game.',
   '8 轮结束后，拍品价值总和最高的人获胜，同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。': 'After 8 rounds, the player with the highest total lot value wins; ties go to whoever has more coins left. Rewards: 1st +3, 2nd +2, 3rd +1.',
 
   '共 7 轮，每轮所有人同时秘密出拳（石头、剪刀、布），15 秒内未出算弃权。':
@@ -299,6 +304,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

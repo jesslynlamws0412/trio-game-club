@@ -64,7 +64,7 @@ const MAX: Record<ModeId, number> = { solo: 1, duo: 2, trio: 3, party: 8 };
 /** 已经实现（三人模式可玩）的游戏：id 必须与 catalog.ts 一致 */
 const LIVE = new Set([
   'undercover', 'draw', 'quiz', 'werewolf', 'monopoly', 'cards', 'turtlesoup', 'detective',
-  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'memory',
+  'likely', 'tacit', 'dice', 'number', 'bomb', 'auction', 'relay', 'reversi', 'memory',
   'truefalse', 'rps', 'idiom', 'truth', 'reaction', 'tictactoe', 'gomoku', 'taboo', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'scrabble',
   ...QUIZ_GAMES.map((q) => q.id),
 ]);
@@ -141,7 +141,7 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('auction', '暗标拍卖', '🔨', 'party', 'DTP'),
   g('relay', '接力画画', '🖍️', 'party', 'DTP'),
   g('p-cls-sudoku', '数独', '9️⃣', 'classic', 'S'),
-  g('p-cls-reversi', '黑白棋', '⚪', 'classic', 'SD'),
+  g('reversi', '黑白棋', '⚪', 'classic', 'SD'),
   g('monopoly', '大富翁', '🏠', 'classic', 'T'),
   // E 聚会互动
   g('truth', '真心话大冒险', '💬', 'party', 'DTP'),

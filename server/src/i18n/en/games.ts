@@ -276,6 +276,7 @@ export const GAMES: Record<string, string> = {
   '白': 'White',
   '这一局已经结束': 'This game is over',
   '位置无效': 'Invalid position',
+  '这里不能落子：必须夹住对方的棋子': 'You cannot play here — you must flank some of the opponent\'s discs',
   '这个位置已经有棋子了': 'That square is already taken',
 
   // ───── 题库问答 / 百万富翁 ─────

@@ -51,6 +51,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
   truth: ['duo', 'trio', 'party'],
   tictactoe: ['solo', 'duo'],
   gomoku: ['solo', 'duo'],
+  reversi: ['solo', 'duo'],
   taboo: ['duo', 'trio', 'party'],
   snakes: ['duo', 'trio', 'party'],
   ludo: ['duo', 'trio', 'party'],
@@ -68,7 +69,7 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
 const QUIZ_IDS = new Set(QUIZ_GAMES.map((g) => g.id));
 
 /** 支持本地轮流的游戏。客户端的交接逻辑（client/src/pages/LocalRoom.tsx）要对每款游戏说明现在轮到谁操作。 */
-export const LOCAL_GAMES = new Set(['number', 'bomb', 'auction', 'relay', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
+export const LOCAL_GAMES = new Set(['number', 'bomb', 'auction', 'relay', 'reversi', 'memory', 'dice', 'idiom', 'rps', 'tacit', 'truth', 'tictactoe', 'gomoku', 'snakes', 'ludo', 'millionaire', 'liar', 'uno', 'jenga', 'scrabble']);
 
 /** 题库类游戏（除了最早的答题竞赛）按 bank/games.ts 的配置统一生成 */
 const QUIZ_ENTRIES: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = QUIZ_GAMES.filter((g) => g.id !== 'quiz').map((g) => ({
@@ -376,6 +377,19 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
     rules: [
       '两人轮流在 15×15 的棋盘上落子（先手执黑），横、竖、斜任意一条线上连成五个或更多的人获胜。',
       '一个人玩时对手是电脑，它会进攻也会防守。先手每局轮换。',
+      '获胜 +3，平局各 +1，输 0。轮到你 60 秒不下，系统会替你下一步。',
+    ],
+  },
+  {
+    id: 'reversi',
+    name: '黑白棋',
+    icon: '⚪',
+    tagline: '夹住对方的棋子翻成自己的颜色',
+    ready: true,
+    rules: [
+      '8×8 的棋盘，黑棋先下。落子的位置必须能夹住对方的棋子（横、竖、斜都算），被夹住的棋子全部翻成你的颜色。',
+      '没有可以落子的位置时自动跳过；双方都无子可下或棋盘下满，棋子多的人获胜。',
+      '一个人玩时对手是电脑（会抢角，也会避免把角送给你）。先手每局轮换。',
       '获胜 +3，平局各 +1，输 0。轮到你 60 秒不下，系统会替你下一步。',
     ],
   },

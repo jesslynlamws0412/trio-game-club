@@ -29,6 +29,7 @@ export function useGameSounds(room: RoomView) {
       key = `${g.index ?? g.round ?? g.turn ?? ''}-${g.phase ?? ''}`;
       if (g.game === 'memory') count = g.cards.filter((c: unknown) => c !== null).length;
       if (g.game === 'tictactoe' || g.game === 'gomoku') count = g.cells.filter((c: number) => c >= 0).length;
+      if (g.game === 'reversi') count = g.cells.filter((c: number) => c >= 0).length;
       if (g.game === 'number') count = g.guesses.length;
       if (g.game === 'bomb') count = g.log.length;
       if (g.game === 'idiom') count = g.chain.length;
@@ -79,6 +80,7 @@ export function useGameSounds(room: RoomView) {
           break;
         case 'tictactoe':
         case 'gomoku':
+        case 'reversi':
         case 'number':
         case 'bomb':
           sfx.pop();

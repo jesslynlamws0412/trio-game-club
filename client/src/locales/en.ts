@@ -376,6 +376,11 @@ export const EN: Record<string, string> = {
   '画好了': 'Done',
   '这幅画画的是……': 'This drawing shows…',
   '提交': 'Submit',
+  // ───── 黑白棋 ─────
+  '黑白棋': 'Reversi',
+  '轮到你了，点一个有提示点的位置': 'Your turn — pick a spot with a dot',
+  '{name} 没有可下的位置，被跳过了': '{name} has no move and was skipped',
+  '黑 {a} : 白 {b}': 'Black {a} : White {b}',
   '同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。': 'Ties go to whoever has more coins left. Rewards: 1st +3, 2nd +2, 3rd +1.',
   '等待 {name} 猜……': 'Waiting for {name} to guess…',
   '超时，跳过': 'Timed out, skipped',

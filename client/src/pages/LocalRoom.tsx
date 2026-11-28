@@ -19,6 +19,7 @@ function nextActor(game: string | null, view: any, ids: string[]): string | null
     case 'idiom':
     case 'tictactoe':
     case 'gomoku':
+    case 'reversi':
     case 'snakes':
     case 'ludo':
     case 'uno':
