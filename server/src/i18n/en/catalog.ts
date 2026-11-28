@@ -29,6 +29,8 @@ export const CATALOG: Record<string, string> = {
   '轮流报数，别踩中炸弹': "Take turns naming numbers — don't hit the bomb",
   '暗标拍卖': 'Sealed Auction',
   '秘密出价，抢下最值钱的拍品': 'Bid in secret and win the most valuable lots',
+  '接力画画': 'Drawing Relay',
+  '画词、猜画、再画，看词怎么一路变形': 'Draw, guess, draw again — and watch the word morph',
   '记忆翻牌': 'Memory Match',
   '轮流翻牌，配对得分': 'Flip cards in turns and match pairs',
   '真假判断': 'True or False',
@@ -248,6 +250,11 @@ export const CATALOG: Record<string, string> = {
   '共 8 轮，每轮拍卖一件拍品，价值（1~10 分）所有人都看得到。每人总预算 100 金币。': 'There are 8 rounds, each auctioning one lot whose value (1–10 points) everyone can see. Each player has a total budget of 100 coins.',
   '所有人同时秘密出价，出价最高的人得到拍品并付出价钱。最高价相同则流拍，谁也不付钱；没出价算 0。': 'Everyone bids in secret at the same time. The highest bidder wins the lot and pays their bid. If the top bid is tied, the lot goes unsold and nobody pays; no bid counts as 0.',
   '金币花完就不能再出价，要把预算分配到真正值得的拍品上。': 'Once your coins are gone you cannot bid, so spend your budget on the lots that really matter.',
+
+  '每人拿到一个秘密的词，开一本“书”。第 1 步，所有人同时画自己的词（60 秒）。': 'Everyone gets a secret word and starts a "book". In step 1, everyone draws their own word at the same time (60 seconds).',
+  '之后书传给下一个人，共 4 步：画词 → 看画写词（30 秒）→ 看词作画 → 看画写词。你每次只能看到手里那一页。': 'Then the book is passed on, 4 steps in all: draw the word → look at the drawing and write the word (30 seconds) → draw that word → look and write again. You only ever see the page in front of you.',
+  '4 步结束后公开每一本书，看原来的词是怎么一路变形的。': 'After 4 steps every book is revealed, so you can see how the original word changed along the way.',
+  '写出的词和原词一致，写的人 +2、画那幅画的人 +1。按分数排名：第一 +3、第二 +2、第三 +1。': 'If a word you write matches the original, you get +2 and the drawer of that picture gets +1. Ranking rewards: 1st +3, 2nd +2, 3rd +1.',
   '8 轮结束后，拍品价值总和最高的人获胜，同分比谁剩的金币多。名次奖励：第一 +3、第二 +2、第三 +1。': 'After 8 rounds, the player with the highest total lot value wins; ties go to whoever has more coins left. Rewards: 1st +3, 2nd +2, 3rd +1.',
 
   '共 7 轮，每轮所有人同时秘密出拳（石头、剪刀、布），15 秒内未出算弃权。':
@@ -292,6 +299,6 @@ export const CATALOG: Record<string, string> = {
 /** 已经完整翻译成英文的游戏（房间里有人选英文时，只有这些游戏能开始） */
 export const EN_GAMES = [
   'monopoly', 'uno', 'jenga', 'bowling', 'basketball', 'sheep', 'snakes', 'ludo', 'tictactoe', 'gomoku',
-  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'rps', 'reaction',
+  'scrabble', 'memory', 'dice', 'number', 'bomb', 'auction', 'relay', 'rps', 'reaction',
   'undercover', 'draw', 'taboo', 'likely', 'tacit', 'truefalse', 'werewolf', 'detective', 'turtlesoup',
 ];

@@ -11,7 +11,7 @@ const PORT = 3199;
 const URL = `http://localhost:${PORT}`;
 const FAST = {
   QUIZ_REVEAL_MS: '150', DRAW_REVEAL_MS: '200', MONOPOLY_MAX_ROUNDS: '3', PICK_REVEAL_MS: '150', DICE_REVEAL_MS: '150',
-  MEMORY_HIDE_MS: '150', RPS_REVEAL_MS: '150', IDIOM_TURN_MS: '1200', REACTION_DELAY_MS: '400', REACTION_REVEAL_MS: '150', START_COUNTDOWN_MS: '0', TABOO_REVEAL_MS: '150', MILLIONAIRE_REVEAL_MS: '150', LIAR_REVEAL_MS: '150', BOWL_REVEAL_MS: '100', BASKET_REVEAL_MS: '100', AUCTION_REVEAL_MS: '150',
+  MEMORY_HIDE_MS: '150', RPS_REVEAL_MS: '150', IDIOM_TURN_MS: '1200', REACTION_DELAY_MS: '400', REACTION_REVEAL_MS: '150', START_COUNTDOWN_MS: '0', TABOO_REVEAL_MS: '150', MILLIONAIRE_REVEAL_MS: '150', LIAR_REVEAL_MS: '150', BOWL_REVEAL_MS: '100', BASKET_REVEAL_MS: '100', AUCTION_REVEAL_MS: '150', RELAY_DRAW_MS: '1500', RELAY_GUESS_MS: '1500', RELAY_GRACE_MS: '300',
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,6 +74,7 @@ try {
   run('拼字游戏联机', 'games9.test.mjs');
   run('数字炸弹', 'games10.test.mjs');
   run('暗标拍卖', 'games11.test.mjs');
+  run('接力画画', 'games12.test.mjs');
   run('题库系统', 'bank.test.mjs', [], { tsx: true });
   run('稳定性：乱发数据/断线重连/并发', 'robust.test.mjs');
   run('全平台矩阵：每款游戏 × 每种模式', 'matrix.test.mjs');

@@ -12,6 +12,7 @@ import { DiceGame } from './dice.js';
 import { NumberGame } from './number.js';
 import { BombGame } from './bomb.js';
 import { AuctionGame } from './auction.js';
+import { RelayGame } from './relay.js';
 import { MemoryGame } from './memory.js';
 import { RpsGame } from './rps.js';
 import { IdiomGame } from './idiom.js';
@@ -45,6 +46,7 @@ const factories: Record<string, (ctx: GameCtx) => GameEngine> = {
   number: (c) => new NumberGame(c),
   bomb: (c) => new BombGame(c),
   auction: (c) => new AuctionGame(c),
+  relay: (c) => new RelayGame(c),
   memory: (c) => new MemoryGame(c),
   truefalse: (c) => new PickGame(c, 'truefalse'),
   rps: (c) => new RpsGame(c),
