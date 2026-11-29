@@ -35,10 +35,15 @@ export function useCountdown(endsInMs: number, resetKey: unknown): number {
   return left;
 }
 
+/** 头像和昵称；电脑座位（cpu、cpu1、cpu2……）不在 room.players 里，单独处理 */
+export function seatOf(room: RoomView, id: string | null | undefined): { avatar: string; nickname: string } {
+  if (id?.startsWith('cpu')) return { avatar: '🤖', nickname: id === 'cpu' ? t('电脑') : `CPU ${id.slice(3)}` };
+  return room.players.find((x) => x.id === id) ?? { avatar: '', nickname: '?' };
+}
+
 export function nameOf(room: RoomView, id: string | null | undefined) {
-  if (id === 'cpu') return '🤖 ' + t('电脑');
-  const p = room.players.find((x) => x.id === id);
-  return p ? `${p.avatar} ${p.nickname}` : '?';
+  const s = seatOf(room, id);
+  return s.avatar ? `${s.avatar} ${s.nickname}` : s.nickname;
 }
 
 export function ChatBox({

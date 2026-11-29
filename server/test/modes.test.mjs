@@ -64,7 +64,7 @@ ok('未知模式被拒绝');
   assert.ok(st.catalog.every((g) => g.modes.includes('solo')) && st.catalog.some((g) => g.id === 'quiz'));
   assert.equal((await emit(socks[1], 'room:join', { code, nickname: '乙', avatar: '🐻' })).ok, false);
   ok('单人房间：只显示支持单人的游戏，第 2 人无法加入');
-  assert.equal((await emit(socks[0], 'room:vote', { gameId: 'monopoly' })).ok, false);
+  assert.equal((await emit(socks[0], 'room:vote', { gameId: 'werewolf' })).ok, false);
   ok('单人房间不能投不支持的游戏');
   await emit(socks[0], 'room:vote', { gameId: 'quiz' });
   await readyAll(1);

@@ -122,7 +122,7 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('werewolf', '三人狼人杀', '🐺', 'puzzle', 'T'),
   // D 经典桌游
   g('gomoku', '五子棋', '⚫', 'classic', 'SD'),
-  g('uno', 'UNO', '🃏', 'party', 'DTP'),
+  g('uno', 'UNO', '🃏', 'party', 'SDTP'),
   g('jenga', '叠叠高', '🧱', 'classic', 'DTP'),
   g('bowling', '保龄球', '🎳', 'classic', 'SDTP'),
   g('basketball', '投篮机', '🏀', 'reaction', 'SDTP'),
@@ -144,7 +144,7 @@ export const PLATFORM_GAMES: PlatformGame[] = [
   g('g2048', '2048', '🟧', 'classic', 'S'),
   g('mines', '扫雷', '🚩', 'classic', 'S'),
   g('reversi', '黑白棋', '⚪', 'classic', 'SD'),
-  g('monopoly', '大富翁', '🏠', 'classic', 'T'),
+  g('monopoly', '大富翁', '🏠', 'classic', 'SDT'),
   // E 聚会互动
   g('truth', '真心话大冒险', '💬', 'party', 'DTP'),
   g('draw', '你画我猜', '🎨', 'party', 'DTP'),
