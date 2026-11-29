@@ -1,6 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { sfx } from './audio';
+import { sfx as sound } from './audio';
+import { juice } from './juice';
 import type { RoomView } from './types';
+
+// 关键音效顺带触发画面手感，这样所有用这个钩子的游戏都自动有反馈
+const sfx = {
+  ...sound,
+  correct: () => (sound.correct(), juice('good')),
+  wrong: () => (sound.wrong(), juice('bad')),
+  win: () => (sound.win(), juice('win')),
+  lose: () => (sound.lose(), juice('hit')),
+  dice: () => (sound.dice(), juice('hit')),
+};
 
 interface Snap {
   phase: string;

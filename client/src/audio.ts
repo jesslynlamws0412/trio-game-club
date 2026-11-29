@@ -10,10 +10,11 @@ export interface SoundSettings {
   muted: boolean;
   music: number; // 0~1
   sfx: number; // 0~1
+  motion: boolean; // 画面震动与闪光（juice.ts），和声音设置存在一起
 }
 
 const KEY = 'trio-sound';
-let settings: SoundSettings = { muted: false, music: 0.35, sfx: 0.7 };
+let settings: SoundSettings = { muted: false, music: 0.35, sfx: 0.7, motion: true };
 try {
   const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
   if (raw && typeof raw === 'object') settings = { ...settings, ...raw };

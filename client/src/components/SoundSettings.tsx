@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { t } from '../i18n';
 import { getSound, setSound, sfx, subscribeSound, unlockAudio } from '../audio';
+import { juice } from '../juice';
 
 /** 右上角的小喇叭按钮 + 声音设置面板 */
 export default function SoundSettings() {
@@ -44,6 +45,16 @@ export default function SoundSettings() {
                 onMouseUp={() => sfx.correct()}
                 onTouchEnd={() => sfx.correct()}
               />
+            </label>
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={s.motion}
+                onChange={(e) => {
+                  setSound({ motion: e.target.checked });
+                  if (e.target.checked) juice('win', e.target.closest('.modal'));
+                }}
+              /> {t('画面震动与闪光')}
             </label>
             <div className="actions row">
               <button className="btn small ghost" onClick={() => sfx.dice()}>🎲 {t('骰子')}</button>
