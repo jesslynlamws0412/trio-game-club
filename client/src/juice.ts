@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { getSound } from './audio';
 
 /**
@@ -36,4 +37,13 @@ export function juice(kind: JuiceKind, el: Element | null = document.querySelect
   h.animate(MOVE[kind], { duration: DUR[kind], easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
   // 光晕只闪一次，远低于每秒 3 次的光敏安全线
   h.animate([{ boxShadow: GLOW[kind] }, { boxShadow: end }], { duration: DUR[kind] + 200, easing: 'ease-out' });
+}
+
+/** 服务器状态里某个值变了就调用 onChange（在渲染之后，所以能拿到最新的 DOM）。首次渲染不触发。 */
+export function useOnChange<T>(value: T, onChange: (prev: T, cur: T) => void) {
+  const prev = useRef(value);
+  useEffect(() => {
+    if (prev.current !== value) onChange(prev.current, value);
+    prev.current = value;
+  });
 }
