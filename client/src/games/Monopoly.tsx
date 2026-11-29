@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AwardList, nameOf, type GameProps } from './shared';
 import { t } from '../i18n';
+import { juice, useOnChange } from '../juice';
 
 const TOKEN_COLORS = ['#c0392b', '#2f4f9a', '#3f8f5a', '#8e44ad', '#d68910', '#16a085'];
 
@@ -27,9 +28,32 @@ export default function Monopoly({ room, view, act }: GameProps) {
   const canManage = myTurn && (view.phase === 'roll' || view.phase === 'manage');
   const detail = sel !== null ? view.board[sel] : null;
   const ownerName = (id: string | null) => (id ? player(id)?.nickname ?? '' : '');
+  const root = useRef<HTMLDivElement>(null);
+  const q = (sel: string) => root.current?.querySelector(sel) ?? null;
+
+  // shortcut: 两次掷出完全相同的点数时不会再晃一次；服务器若加掷骰计数可改用它当 key
+  useOnChange<string>(view.lastRoll?.join(',') ?? '', (_, cur) => cur && juice('hit', q('.dice')));
+  // 现金变化：进账的玩家那行闪绿，付钱的闪红
+  useOnChange<string>(view.players.map((p: any) => p.cash).join(','), (a, b) => {
+    const before = a.split(',');
+    b.split(',').forEach((c, i) => {
+      if (c !== before[i]) juice(+c > +before[i] ? 'good' : 'bad', q(`[data-pid="${view.players[i].id}"]`));
+    });
+  });
+  // 地产易主或盖房：那一格弹一下；被卖掉/拆房：晃一下
+  useOnChange<string>(view.board.map((tl: any) => `${tl.owner ?? ''}:${tl.level ?? 0}`).join('|'), (a, b) => {
+    const before = a.split('|');
+    const tiles = root.current?.querySelectorAll('.mono-tile');
+    b.split('|').forEach((s, i) => {
+      if (s === before[i]) return;
+      const [owner, lv] = s.split(':');
+      const lost = !owner || +lv < +before[i].split(':')[1];
+      juice(lost ? 'bad' : 'good', tiles?.[i] ?? null);
+    });
+  });
 
   return (
-    <div>
+    <div ref={root}>
       <h2>
         🎲 {t('大富翁')} <small>{t('第 {round} / {max} 回合', { round: view.round, max: view.maxRounds })}</small>
       </h2>
@@ -136,7 +160,7 @@ export default function Monopoly({ room, view, act }: GameProps) {
         {room.players.map((p) => {
           const s = state(p.id);
           return (
-            <li key={p.id} className={s.bankrupt ? 'out' : ''}>
+            <li key={p.id} data-pid={p.id} className={s.bankrupt ? 'out' : ''}>
               <span><i className="dot" style={{ background: TOKEN_COLORS[s.color] }} /> {p.avatar} {p.nickname}{view.turnId === p.id ? ' 👈' : ''}{s.inJail ? ' ⛓️' : ''}{s.jailCards > 0 ? ` 🎟️×${s.jailCards}` : ''}</span>
               <b>{s.bankrupt ? t('已破产') : `RM${s.cash}　${t('资产')} ${s.worth}`}</b>
             </li>

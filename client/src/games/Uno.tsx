@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AwardList, nameOf, type GameProps } from './shared';
 import { t } from '../i18n';
+import { juice, useOnChange } from '../juice';
 
 const COLOR_CSS: Record<string, string> = { r: '#c0392b', y: '#d4a017', g: '#2e8b57', b: '#2c6fbb', w: '#3b2a1e' };
 const COLOR_NAME: Record<string, string> = { r: '红', y: '黄', g: '绿', b: '蓝' };
@@ -18,6 +19,12 @@ export default function Uno({ room, view, act }: GameProps) {
   const [picking, setPicking] = useState<number | null>(null); // 正在为哪张万能牌选颜色
   const myTurn = view.turnId === room.you;
   const drawn = view.drawnId !== null;
+  const pile = useRef<HTMLDivElement>(null);
+
+  // 有人出牌：弃牌堆顶的牌弹一下；被 +2/+4 罚摸：整张卡片晃一下
+  useOnChange(view.top.id, () => juice('hit', pile.current?.querySelector('.uno-card') ?? null));
+  useOnChange(view.hand.length, (a, b) => b - a >= 2 && juice('bad'));
+  useOnChange(myTurn, (_, mine) => mine && !view.winnerId && juice('good', document.querySelector('.uno-hand')));
 
   const play = (id: number, wild: boolean) => {
     if (wild) setPicking(id);
@@ -34,7 +41,7 @@ export default function Uno({ room, view, act }: GameProps) {
       )}
 
       <div className="uno-table">
-        <div>
+        <div ref={pile}>
           <div className="hint">{t('弃牌堆')}</div>
           <Card c={view.top} disabled />
         </div>
