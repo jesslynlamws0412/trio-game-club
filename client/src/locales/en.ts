@@ -38,6 +38,7 @@ export const EN: Record<string, string> = {
   // ───── 声音 ─────
   '声音设置': 'Sound settings',
   '开启声音（取消勾选 = 全部静音）': 'Sound on (untick to mute everything)',
+  '画面震动与闪光': 'Screen shake and flashes',
   '背景音乐': 'Background music',
   '游戏音效': 'Sound effects',
   '骰子': 'Dice',

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AwardList, type GameProps } from './shared';
 import { t } from '../i18n';
+import { juice } from '../juice';
 
 export default function Whack({ room, view, act }: GameProps) {
   const [now, setNow] = useState(0);
@@ -18,9 +19,12 @@ export default function Whack({ room, view, act }: GameProps) {
   const active = new Map<number, any>();
   if (!view.over) for (const m of view.moles) if (!m.hit && !hit.has(m.id) && m.at <= t0 && t0 < m.at + m.dur) active.set(m.hole, m);
 
-  const whack = (hole: number) => {
+  const whack = (hole: number, el: HTMLElement) => {
     const m = active.get(hole);
-    if (m) setHit((s) => new Set(s).add(m.id));
+    if (m) {
+      setHit((s) => new Set(s).add(m.id));
+      juice(m.gold ? 'win' : 'good', el);
+    } else juice('hit', el); // 打空：只晃这个洞，不晃整张卡
     void act({ type: 'whack', hole });
   };
   const leftSec = Math.max(0, Math.ceil((view.totalMs - t0) / 1000));
@@ -40,7 +44,7 @@ export default function Whack({ room, view, act }: GameProps) {
         {Array.from({ length: view.holes }, (_, h) => {
           const m = active.get(h);
           return (
-            <button key={h} className={'puz-cell hole' + (m ? ' up' : '') + (m?.gold ? ' gold' : '')} disabled={view.over} onPointerDown={() => whack(h)} aria-label={t('洞') + ' ' + (h + 1)}>
+            <button key={h} className={'puz-cell hole' + (m ? ' up' : '') + (m?.gold ? ' gold' : '')} disabled={view.over} onPointerDown={(e) => whack(h, e.currentTarget)} aria-label={t('洞') + ' ' + (h + 1)}>
               {m ? (m.gold ? '🌟' : '🐹') : ''}
             </button>
           );
