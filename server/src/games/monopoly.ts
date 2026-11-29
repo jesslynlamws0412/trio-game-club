@@ -1,5 +1,6 @@
 import type { GameCtx, GameEngine, Result } from './types.js';
 import { BOARD, CHANCE_CARDS, FATE_CARDS, GROUP_COLORS, JAIL_POS, type EventCard } from '../data/board.js';
+import { CpuTurns, cpuSeats, isCpu } from './cpu.js';
 
 const START_CASH = 1500;
 const GO_BONUS = 200;
@@ -27,6 +28,7 @@ const ownable = (k: string) => k === 'prop' || k === 'rail' || k === 'util';
  * 大富翁（Monopoly 规则）：40 格、颜色组、火车站、公用事业、监狱、机会/命运卡、双数再掷、抵押。
  * 所有掷骰、结算都在服务器完成。同色组全部归一人才能盖房，且要均匀建造；
  * 现金不足时自动变卖建筑、抵押地产，仍不足则破产。
+ * 不足 3 人时用电脑补满 3 个座位；真人全部破产时直接结束，不让玩家干看电脑互斗。
  */
 export class MonopolyGame implements GameEngine {
   private ps: PlayerState[];
@@ -43,9 +45,11 @@ export class MonopolyGame implements GameEngine {
   private bankruptCount = 0;
   private pendingBuy: number | null = null;
   private final: { ranking: { id: string; worth: number; rank: number }[] } | null = null;
+  private cpu: CpuTurns;
 
   constructor(ctx: GameCtx) {
-    this.ps = ctx.players.map((p) => ({
+    const players = [...ctx.players, ...cpuSeats(Math.max(0, 3 - ctx.players.length))];
+    this.ps = players.map((p) => ({
       id: p.id, name: p.nickname, pos: 0, cash: START_CASH, inJail: false, jailTries: 0, jailCards: 0, bankrupt: false, bankruptOrder: 0,
     }));
     const k = ctx.rotation % this.ps.length;
@@ -54,6 +58,8 @@ export class MonopolyGame implements GameEngine {
     this.level = BOARD.map(() => 0);
     this.mortgaged = BOARD.map(() => false);
     this.say(`游戏开始！每人 RM${START_CASH}，${this.cur.name} 先手。`);
+    this.cpu = new CpuTurns(ctx.notify, () => (this.phase === 'over' ? null : this.cur.id), () => this.cpuStep());
+    this.cpu.kick();
   }
 
   private get cur() {
@@ -154,7 +160,8 @@ export class MonopolyGame implements GameEngine {
         this.mortgaged[i] = false;
       }
     }
-    if (this.ps.filter((x) => !x.bankrupt).length <= 1) this.finish();
+    const alive = this.ps.filter((x) => !x.bankrupt);
+    if (alive.length <= 1 || alive.every((x) => isCpu(x.id))) this.finish();
     return false;
   }
 
@@ -307,7 +314,45 @@ export class MonopolyGame implements GameEngine {
     const res = this.handle(pid, a);
     // 当前玩家在本次操作中破产了：自动轮到下一位
     if (res.ok && this.phase !== 'over' && this.cur.bankrupt) this.nextTurn();
+    if (res.ok) this.cpu.kick();
     return res;
+  }
+
+  /**
+   * 电脑走一步（效用规则，只用公开信息）：
+   * 在狱中有出狱卡就用、钱多就保释；能盖房且盖完还留得住备用金就盖（先盖最便宜的）；
+   * 钱很充裕就赎回抵押；买地时留够备用金才买，能凑齐同色组则只要买得起就买。
+   */
+  private cpuStep() {
+    const p = this.cur;
+    const id = p.id;
+    const RESERVE = 200; // 留着付租金的备用现金
+    if (this.phase === 'roll' && p.inJail) {
+      if (p.jailCards > 0) return void this.handleAction(id, { type: 'usecard' });
+      if (p.cash >= JAIL_FEE + RESERVE * 2) return void this.handleAction(id, { type: 'payjail' });
+    }
+    if (this.phase === 'roll' || this.phase === 'manage') {
+      let build = -1;
+      for (let i = 0; i < BOARD.length; i++) {
+        if (BOARD[i].kind !== 'prop' || this.owner[i] !== id || !this.ownsGroup(id, i) || this.level[i] >= MAX_LEVEL) continue;
+        const g = this.group(i);
+        if (g.some((j) => this.mortgaged[j]) || this.level[i] > Math.min(...g.map((j) => this.level[j]))) continue;
+        if (p.cash - this.buildCost(i) < RESERVE) continue;
+        if (build < 0 || this.buildCost(i) < this.buildCost(build)) build = i;
+      }
+      if (build >= 0) return void this.handleAction(id, { type: 'build', tile: build });
+      const redeem = BOARD.findIndex((_, i) => this.owner[i] === id && this.mortgaged[i] && p.cash - this.redeemCost(i) >= RESERVE * 2);
+      if (redeem >= 0) return void this.handleAction(id, { type: 'redeem', tile: redeem });
+    }
+    if (this.phase === 'roll') return void this.handleAction(id, { type: 'roll' });
+    if (this.phase === 'buy' && this.pendingBuy !== null) {
+      const i = this.pendingBuy;
+      const price = (BOARD[i] as any).price as number;
+      const completes = this.group(i).every((j) => j === i || this.owner[j] === id) && this.group(i).length > 0;
+      const buy = p.cash - price >= RESERVE || (completes && p.cash >= price);
+      return void this.handleAction(id, { type: buy ? 'buy' : 'skip' });
+    }
+    this.handleAction(id, { type: 'end' });
   }
 
   private handle(pid: string, a: any): Result {
@@ -523,5 +568,7 @@ export class MonopolyGame implements GameEngine {
     return s;
   }
 
-  dispose() {}
+  dispose() {
+    this.cpu.dispose();
+  }
 }

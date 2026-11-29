@@ -49,10 +49,10 @@ export default function Uno({ room, view, act }: GameProps) {
       </div>
 
       <ul className="awards">
-        {room.players.map((p) => (
-          <li key={p.id}>
-            <span>{p.avatar} {p.nickname}{view.turnId === p.id ? ' 👈' : ''}</span>
-            <b>{t('{n} 张', { n: view.counts[p.id] })}{view.counts[p.id] === 1 ? ' · UNO!' : ''}</b>
+        {Object.keys(view.counts).map((id) => (
+          <li key={id}>
+            <span>{nameOf(room, id)}{view.turnId === id ? ' 👈' : ''}</span>
+            <b>{t('{n} 张', { n: view.counts[id] })}{view.counts[id] === 1 ? ' · UNO!' : ''}</b>
           </li>
         ))}
       </ul>

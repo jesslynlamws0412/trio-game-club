@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AwardList, nameOf, type GameProps } from './shared';
+import { AwardList, nameOf, seatOf, type GameProps } from './shared';
 import { t } from '../i18n';
 import { juice, useOnChange } from '../juice';
 
@@ -19,7 +19,7 @@ const LEVEL_NAMES = ['空地', '1 栋房子', '2 栋房子', '3 栋房子', '4 �
 export default function Monopoly({ room, view, act }: GameProps) {
   const me = room.you;
   const myTurn = view.turnId === me;
-  const player = (id: string) => room.players.find((p) => p.id === id)!;
+  const player = (id: string) => seatOf(room, id);
   const state = (id: string) => view.players.find((p: any) => p.id === id);
   const mine = state(me);
   const [sel, setSel] = useState<number | null>(null);
@@ -157,8 +157,8 @@ export default function Monopoly({ room, view, act }: GameProps) {
       )}
 
       <ul className="awards money">
-        {room.players.map((p) => {
-          const s = state(p.id);
+        {view.players.map((s: any) => {
+          const p = { id: s.id, ...seatOf(room, s.id) };
           return (
             <li key={p.id} data-pid={p.id} className={s.bankrupt ? 'out' : ''}>
               <span><i className="dot" style={{ background: TOKEN_COLORS[s.color] }} /> {p.avatar} {p.nickname}{view.turnId === p.id ? ' 👈' : ''}{s.inJail ? ' ⛓️' : ''}{s.jailCards > 0 ? ` 🎟️×${s.jailCards}` : ''}</span>

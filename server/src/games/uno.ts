@@ -1,5 +1,6 @@
 import type { GameCtx, GameEngine, Result } from './types.js';
 import { rankPoints, shuffle } from './util.js';
+import { CpuTurns, cpuSeats } from './cpu.js';
 
 type Color = 'r' | 'y' | 'g' | 'b';
 type Kind = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'skip' | 'rev' | 'd2' | 'wild' | 'w4';
@@ -35,6 +36,7 @@ function buildDeck(): UnoCard[] {
  * 功能牌：禁止（下家跳过）、反转（改变方向，两人时相当于禁止）、+2（下家摸 2 张并跳过）、
  * 万能牌（选择颜色）、万能 +4（选择颜色，下家摸 4 张并跳过）。不叠加 +2 / +4。
  * 先出完手牌的人获胜（+3）；其余按剩余牌数从少到多排名。手牌剩 1 张时系统自动喊 UNO。
+ * 一个人玩时加入 2 个电脑对手（只看自己的手牌和公开信息，不会作弊）。
  */
 export class UnoGame implements GameEngine {
   private ids: string[];
@@ -48,10 +50,12 @@ export class UnoGame implements GameEngine {
   private log: string[] = [];
   private winner: string | null = null;
   private nameOf: Record<string, string> = {};
+  private cpu: CpuTurns;
 
   constructor(ctx: GameCtx) {
-    this.ids = ctx.players.map((p) => p.id);
-    for (const p of ctx.players) this.nameOf[p.id] = p.nickname;
+    const players = ctx.players.length === 1 ? [...ctx.players, ...cpuSeats(2)] : ctx.players;
+    this.ids = players.map((p) => p.id);
+    for (const p of players) this.nameOf[p.id] = p.nickname;
     this.deck = shuffle(buildDeck());
     for (const id of this.ids) this.hands[id] = Array.from({ length: START_HAND }, () => this.take());
     // 翻开的第一张必须是数字牌
@@ -63,6 +67,8 @@ export class UnoGame implements GameEngine {
     this.discard.push(first);
     this.color = first.color as Color;
     this.turn = ctx.rotation % this.ids.length;
+    this.cpu = new CpuTurns(ctx.notify, () => (this.winner ? null : this.current), () => this.cpuStep());
+    this.cpu.kick();
   }
 
   private get current() {
@@ -99,6 +105,12 @@ export class UnoGame implements GameEngine {
   }
 
   handleAction(pid: string, a: any): Result {
+    const res = this.handle(pid, a);
+    if (res.ok) this.cpu.kick();
+    return res;
+  }
+
+  private handle(pid: string, a: any): Result {
     if (!this.ids.includes(pid)) return { ok: false, error: '你不在本局游戏中' };
     if (this.winner) return { ok: false, error: '游戏已经结束' };
     if (pid !== this.current) return { ok: false, error: '还没轮到你' };
@@ -190,14 +202,51 @@ export class UnoGame implements GameEngine {
     }
     const c = this.hands[id].find((x) => this.playable(x));
     if (c) {
-      const counts: Record<string, number> = {};
-      for (const h of this.hands[id]) if (h.color !== 'w') counts[h.color] = (counts[h.color] ?? 0) + 1;
-      const best = (Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'r') as Color;
-      this.handleAction(id, { type: 'play', card: c.id, color: best });
+      this.handleAction(id, { type: 'play', card: c.id, color: this.bestColor(id) });
     } else {
       this.handleAction(id, { type: 'draw' });
       if (this.drawn) this.handleAction(id, { type: 'pass' });
     }
+  }
+
+  /** 手里（除万能牌外）最多的颜色：万能牌改成这个颜色，自己最容易接着出 */
+  private bestColor(id: string): Color {
+    const counts: Record<string, number> = {};
+    for (const h of this.hands[id]) if (h.color !== 'w') counts[h.color] = (counts[h.color] ?? 0) + 1;
+    return (Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? COLORS[Math.floor(Math.random() * 4)]) as Color;
+  }
+
+  /**
+   * 电脑走一步（效用打分，只用自己手牌和公开的牌数）：
+   * 刚摸到能出的牌就出；否则给每张能出的牌打分，下家快出完时优先出功能牌和 +4 去卡他，
+   * 平时留着万能牌、优先出自己最多的颜色和大数字。没牌可出就摸。
+   */
+  private cpuStep() {
+    const id = this.current;
+    if (this.drawn) {
+      this.handleAction(id, { type: 'play', card: this.drawn.id, color: this.bestColor(id) });
+      return;
+    }
+    const options = this.hands[id].filter((c) => this.playable(c));
+    if (!options.length) {
+      this.handleAction(id, { type: 'draw' });
+      return;
+    }
+    const n = this.ids.length;
+    const nextLeft = this.hands[this.ids[(this.turn + this.dir + n) % n]].length;
+    const threat = nextLeft <= 2; // 下家只剩 1~2 张
+    const main = this.bestColor(id);
+    const score = (c: UnoCard) => {
+      let s = Math.random(); // 同分时随机，电脑每局打法不完全一样
+      if (c.kind === 'w4') s += threat ? 40 : -30;
+      else if (c.kind === 'wild') s += threat ? 0 : -20;
+      if (c.kind === 'skip' || c.kind === 'rev' || c.kind === 'd2') s += threat ? 30 : 4;
+      if (c.color === main) s += 8;
+      if (/^[0-9]$/.test(c.kind)) s += Number(c.kind) * 0.5;
+      return s;
+    };
+    const [pick] = options.map((c) => [c, score(c)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
+    this.handleAction(id, { type: 'play', card: pick.id, color: this.bestColor(id) });
   }
 
   viewFor(pid: string) {
@@ -228,5 +277,7 @@ export class UnoGame implements GameEngine {
     return Object.fromEntries(rankPoints(pts, this.ids).map((r) => [r.id, r.bonus]));
   }
 
-  dispose() {}
+  dispose() {
+    this.cpu.dispose();
+  }
 }

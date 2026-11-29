@@ -167,6 +167,8 @@ export const CATALOG: Record<string, string> = {
     'Jail: pay RM50, use a Get Out of Jail card, or roll doubles. After a third failed roll you must pay bail. Chance / Fate cards bring windfalls or disasters.',
   '现金不足时先变卖建筑、再抵押地产，仍不足则破产。只剩 1 人或满 30 回合时，按总资产排名。':
     'If you cannot pay, buildings are sold first, then properties are mortgaged; if that is still not enough you go bankrupt. The game ends when one player is left or after 30 rounds, ranked by total assets.',
+  '不足 3 人时由电脑补满座位；真人都破产后游戏直接结束。':
+    'With fewer than 3 players, computer players fill the empty seats. The game ends as soon as every human player is bankrupt.',
 
   '2~6 人，每人 7 张牌。出牌必须和弃牌堆顶的牌同颜色、同数字或同符号；万能牌随时可以出，并选择新的颜色。':
     '2–6 players, 7 cards each. Play a card that matches the top discard by colour, number or symbol. Wild cards can be played any time and let you choose a new colour.',
@@ -176,6 +178,7 @@ export const CATALOG: Record<string, string> = {
     'Action cards: 🚫 Skip (next player loses a turn), 🔄 Reverse (changes direction; acts as Skip with two players), +2 (next player draws 2 and is skipped), 🌈 Wild, and Wild +4 (choose a colour; next player draws 4 and is skipped). +2 and +4 cannot be stacked.',
   '先出完手牌的人获胜（+3）；其余人按剩余牌数从少到多排名。手牌剩 1 张时系统自动喊 UNO。轮到你 60 秒不动，系统会替你出牌或摸牌。':
     'The first player to empty their hand wins (+3); the others are ranked by cards left. UNO is called automatically when you have one card left. If you do nothing for 60 seconds on your turn, the system plays or draws for you.',
+  '一个人玩时会加入 2 个电脑对手。': 'When you play alone, 2 computer opponents join.',
 
   '18 层积木，每层 3 块。轮流抽出一块（最上面两层不能抽；只剩一块的那一层也不能抽），抽出的积木会放到塔顶。':
     '18 layers of 3 blocks. Pull one block in turn (not from the top two layers, nor from a layer with only one block left); the block you pull goes on top of the tower.',

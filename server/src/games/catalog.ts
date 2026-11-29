@@ -68,7 +68,8 @@ const MODES_BY_GAME: Record<string, ModeId[]> = {
   ludo: ['duo', 'trio', 'party'],
   millionaire: ['solo', 'duo', 'trio', 'party'],
   liar: ['duo', 'trio', 'party'],
-  uno: ['duo', 'trio', 'party'],
+  uno: ['solo', 'duo', 'trio', 'party'], // 单人时加 2 个电脑
+  monopoly: ['solo', 'duo', 'trio'], // 不足 3 人用电脑补满
   jenga: ['duo', 'trio', 'party'],
   bowling: ['solo', 'duo', 'trio', 'party'],
   basketball: ['solo', 'duo', 'trio', 'party'],
@@ -161,6 +162,7 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
       '集齐同一颜色的全部地产后可盖房子（要均匀建造），4 栋房子后升级酒店，租金大幅上涨。',
       '监狱：付 RM50、用出狱卡，或掷出双数出狱，第 3 次失败强制保释。机会 / 命运卡会带来意外之财或灾难。',
       '现金不足时先变卖建筑、再抵押地产，仍不足则破产。只剩 1 人或满 30 回合时，按总资产排名。',
+      '不足 3 人时由电脑补满座位；真人都破产后游戏直接结束。',
     ],
   },
   {
@@ -610,6 +612,7 @@ const BASE_CATALOG: Omit<GameInfo, 'modes' | 'bank' | 'local' | 'en'>[] = [
       '没有牌可出就摸一张，摸到能出的可以马上出，也可以选择不出（跳过）。',
       '功能牌：🚫 禁止（下家跳过）、🔄 反转（改变方向；两人时相当于禁止）、+2（下家摸 2 张并被跳过）、🌈 万能牌、+4 万能牌（选颜色，下家摸 4 张并被跳过）。+2 和 +4 不能叠加。',
       '先出完手牌的人获胜（+3）；其余人按剩余牌数从少到多排名。手牌剩 1 张时系统自动喊 UNO。轮到你 60 秒不动，系统会替你出牌或摸牌。',
+      '一个人玩时会加入 2 个电脑对手。',
     ],
   },
   {
